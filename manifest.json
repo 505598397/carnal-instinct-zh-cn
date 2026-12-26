@@ -7,7 +7,7 @@
   "engine": "Unreal Engine 5.5.4 (CL-40574608)",
   "language": "zh-CN",
   "localizationEntries": 15720,
-  "entriesContainingChinese": 15388,
+  "entriesContainingChinese": 15390,
   "netNewLocalizationEntries": 91,
   "netNewBreakdown": {
     "dss2_player_ui": 76,
@@ -15,9 +15,9 @@
     "world_interact_prompt": 7
   },
   "translationMethods": {
-    "qwen4-low-polish": 14996,
+    "qwen4-low-polish": 14997,
     "qwen4-low-translate": 422,
-    "passthrough": 302
+    "passthrough": 301
   },
   "questsJsonlEntries": 822,
   "questsJsonlMethods": {
@@ -27,7 +27,7 @@
     "reviewed-sol61": 1
   },
   "reviewedJsonKeys": 12877,
-  "glossaryTerms": 2040,
+  "glossaryTerms": 3387,
   "quests": [
     {
       "table": "quest_list",
@@ -74,7 +74,7 @@
   "validation": {
     "validatorExitCode": 0,
     "errors": 0,
-    "warnings": 45,
+    "warnings": 44,
     "quarantined": 0,
     "refusals": 0,
     "reviewedNewlinesAndFormatsValid": true,

@@ -27,11 +27,11 @@ pakchunk997-IndependentQuests_P.ucas
 
 ## v0.3.0-qwen4 更新日志
 
-- **全量 Qwen4 整体润色**：基于 `v0.2.0-reviewed` 与 2,040 条术语表，对全部 `localization.jsonl`（14,996 条润色 + 422 条新译 + 302 条纯数字/占位符透传）和全部任务表字段（984 条润色 + 13 条新译 + 2 条透传）完成单并发整体润色。
+- **全量 Qwen4 整体润色**：基于 `v0.2.0-reviewed` 与 3,387 条术语表，对全部 `localization.jsonl`（14,997 条润色 + 422 条新译 + 301 条纯数字/占位符透传）和全部任务表字段（984 条润色 + 13 条新译 + 2 条透传）完成单并发整体润色。
   - 修复典型 Argos 机翻硬伤，如 `Preloading Shaders`：`预装阴影` → **`预载着色器`**，`DURABILITY CUSTOMIZER`：`监狱长` → **`耐久自定义器`**。
-  - 统一核心专名与 UI 术语：`费尔雷克`（Felreq）、`法拉克`（Farak）、`金辉牧团`（Gilded Fold）、`莫斯温`（Moswen）、`特法拉`（Tefahra）、`达玛瑞斯`（Damaris）、`凯斯拉`（Kethra）、`妮努`（Nenu）、`卡哈`（Khaa）、`库玛`（Khoomah）、`技能`（Ability）、`设备`（Lovense 硬件 Toy），并保留 `Lovense` 品牌名。
+  - 统一核心专名与 UI 术语：`费尔雷克`（Felreq）、`法拉克`（Farak）、`金辉牧团`（Gilded Fold）、`莫斯温`（Moswen）、`特法拉`（Tefahra）、`达玛瑞斯`（Damaris）、`凯斯拉`（Kethra）、`妮努`（Nenu）、`卡哈`（Khaa）、`库玛`（Khoomah）、`克泰什`（Q'tesh）、`克塔维`（Q'Tawi）、`阿迪兽`（Aadi）、`技能`（Ability）、`设备`（Lovense 硬件 Toy），并保留 `Lovense` 品牌名。
   - 保留 100% 占位符、富文本/方括号前缀标签（修复上游 135 处丢失 `[tag]` 前缀问题）、换行符与首尾拼接空格。
-  - 人工复核并修正 22 处夹杂英文/错别字细节（含任务表 `basics` 残留与句式语病），最终校验 `errors=0`、`quarantined=0`、`refusals=0`。
+  - 人工复核并修正 22 处夹杂英文/错别字细节（含任务表 `basics` 残留与句式语病），并追加复核修正 24 处残留英文/专名不统一（`Q'tesh`/`克特什`/`奎特什`→`克泰什`、`Q'Tawi`→`克塔维`、`Aadi`→`阿迪兽`、`though`/`surely`/拟声词与 `EEDE9880` 残缺提示句），最终校验 `errors=0`、`quarantined=0`、`refusals=0`。
 - **补齐 91 条玩家可见 `FText`**：从全量 13,913 个 cooked `.uasset` 离线扫描中筛选出 91 条此前遗漏的玩家可见文字（`DSS2` 界面与提示 76 条、`DynamicSex` 提示 8 条、世界交互提示 7 条），排除 ASR 唇形文本、开发日志与插件内部枚举。
 - **任务包纯净重构**：直接从原版游戏 `quest_list`、`quest_objectives`、`quest_sub_objectives` 的 Zen `.uasset` 出发，仅追加新译 `FName`（通过 UE 5.5 `CityHash64` 校验）并更新 930 个已验证的显示槽位索引，导入导出表、依赖表与所有非显示字节与原版 100% 一致，并通过 `retoc verify` 与 `retoc to-legacy --version UE5_5` 回读校验。
 
@@ -40,7 +40,7 @@ pakchunk997-IndependentQuests_P.ucas
 | 内容 | 数量 |
 | --- | ---: |
 | 语言资源条目（`Game.locres` v3） | 15,720 |
-| 包含中文的条目 | 15,388 |
+| 包含中文的条目 | 15,390 |
 | 相对 v0.2.0 净新增玩家可见 `FText` | 91 |
 | 任务表 `quest_list`（68 行） | 100/100 显示字段 + 54 个嵌入 `FText` |
 | 任务表 `quest_objectives`（333 行） | 654/654 显示字段 |
