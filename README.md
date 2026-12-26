@@ -11,6 +11,20 @@
 
 下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.0-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
 
+### 方式一：一键安装（推荐）
+
+1. 退出游戏，并备份自己的存档。
+2. 将压缩包**完整解压**到普通文件夹（不要在压缩软件内直接双击运行）。
+3. 双击根目录下的 `一键安装汉化.bat`：
+   - 脚本会自动检测 `CarnalInstinct` 游戏目录（未找到时弹窗选择包含 `Carnal_Instinct_UE5` 的根目录）。
+   - 自动读取并校验 [SHA256SUMS](SHA256SUMS) 与游戏主程序 SHA-256，复制全部 7 个补丁文件后逐文件复核并写入回执 `.ci-zh-installed.json`。
+   - 可选静默命令行参数：
+     ```powershell
+     powershell -NoProfile -ExecutionPolicy Bypass -File _installer\install.ps1 -GameDir "<游戏根目录>" -NonInteractive
+     ```
+
+### 方式二：手动安装
+
 1. 退出游戏，并备份自己的存档。
 2. 如果安装过其他汉化，将其补丁文件移出游戏的 `Paks` 文件夹，避免覆盖冲突。保留游戏本体文件。
 3. 将压缩包内 `patch` 文件夹中的 `Carnal_Instinct_UE5` 复制到游戏根目录。
@@ -76,7 +90,8 @@ pakchunk996-IndependentForms_P.ucas
 
 ## 卸载
 
-退出游戏，将安装时添加的七个 `Independent` 文件（`pakchunk996*`、`pakchunk997*`、`pakchunk998*`）移出 `Paks` 文件夹即可。不要移除原始 `pakchunk0`、`global` 等游戏文件。若此前通过其他方式修改过存档中的任务文字，卸载资源补丁不会还原这些存档文字。
+- **方式一：一键卸载（推荐）**：退出游戏后，双击根目录下的 `一键卸载汉化.bat`（或静默执行 `powershell -NoProfile -ExecutionPolicy Bypass -File _installer\uninstall.ps1 -GameDir "<游戏根目录>" -NonInteractive`）。仅移除 `pakchunk*-Independent*_P.{pak,utoc,ucas}` 与 `.ci-zh-installed.json`，绝不触碰原始游戏文件或存档。
+- **方式二：手动卸载**：退出游戏，将安装时添加的七个 `Independent` 文件（`pakchunk996*`、`pakchunk997*`、`pakchunk998*`）移出 `Paks` 文件夹即可。不要移除原始 `pakchunk0`、`global` 等游戏文件。若此前通过其他方式修改过存档中的任务文字，卸载资源补丁不会还原这些存档文字。
 
 ## 校对与贡献
 
