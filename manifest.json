@@ -1,26 +1,42 @@
 {
   "name": "Carnal Instinct Independent zh-CN",
-  "version": "0.2.0-reviewed",
-  "releaseDate": "2026-11-25",
+  "version": "0.3.0-qwen4",
+  "releaseDate": "2026-12-26",
   "testedGameBuild": "Steam Build v0.7.95.16435",
-  "engine": "Unreal Engine 5.5.4",
+  "defaultGameIniProjectVersion": "0.5.01",
+  "engine": "Unreal Engine 5.5.4 (CL-40574608)",
   "language": "zh-CN",
-  "localizationEntries": 15629,
-  "entriesContainingChinese": 15029,
-  "supplementalResourceRecords": 523,
-  "netNewLocalizationEntries": 517,
-  "reviewedBySol61SourceStrings": 2967,
-  "translationMethods": {
-    "machine": 10660,
-    "reviewed-sol61": 3568,
-    "reviewed": 1401
+  "localizationEntries": 15720,
+  "entriesContainingChinese": 15388,
+  "netNewLocalizationEntries": 91,
+  "netNewBreakdown": {
+    "dss2_player_ui": 76,
+    "dynamic_sex_prompt": 8,
+    "world_interact_prompt": 7
   },
+  "translationMethods": {
+    "qwen4-low-polish": 14996,
+    "qwen4-low-translate": 422,
+    "passthrough": 302
+  },
+  "questsJsonlEntries": 822,
+  "questsJsonlMethods": {
+    "qwen4-low-polish": 809,
+    "qwen4-low-translate": 10,
+    "passthrough": 2,
+    "reviewed-sol61": 1
+  },
+  "reviewedJsonKeys": 12877,
+  "glossaryTerms": 2040,
   "quests": [
     {
       "table": "quest_list",
       "rows": 68,
       "displayFields": 100,
       "changed": 100,
+      "embeddedFTextGuids": 54,
+      "embeddedFTextMissing": 0,
+      "nonDisplayBytesIdentical": true,
       "internalReferencesPreserved": true
     },
     {
@@ -28,32 +44,53 @@
       "rows": 333,
       "displayFields": 654,
       "changed": 654,
+      "embeddedFTextGuids": 0,
+      "embeddedFTextMissing": 0,
+      "nonDisplayBytesIdentical": true,
       "internalReferencesPreserved": true
     },
     {
       "table": "quest_sub_objectives",
       "rows": 123,
-      "displayFields": 177,
+      "displayFields": 176,
       "changed": 176,
+      "embeddedFTextGuids": 0,
+      "embeddedFTextMissing": 0,
+      "nonDisplayBytesIdentical": true,
       "internalReferencesPreserved": true
     }
   ],
-  "translationModels": {
-    "draft": "Argos Translate en_zh 1.9 / CTranslate2 int8",
-    "revision": "GPT-6.1-sol subagent"
+  "knownEngineLimitations": {
+    "savegameCaching": true,
+    "savegameCachingStruct": "s_quest_savegame (quest_data_11, description_list_15, objective_list_17, objective_data_20)",
+    "duplicateFTextKeyCollisions": 6,
+    "unpatchedBlueprintLiterals": 15
   },
-  "revisedDialogueGroups": [
-    "Farak",
-    "Void Spirit",
-    "Reseph",
-    "Shaken Villager",
-    "Amara"
-  ],
-  "status": "Partial revision of a machine translation draft; most other long dialogues remain unreviewed",
+  "translationModels": {
+    "draft": "Argos Translate en_zh 1.9 + GPT-6.1-sol subagent (v0.2.0-reviewed baseline)",
+    "holisticPolishAndNew": "qwen4-35b-a3b-ud-q8_k_xl (local OpenAI-compatible, reasoning_effort=low, single-concurrency)"
+  },
+  "status": "Holistic Qwen4 polish of all 15,720 LocRes entries and 930 quest table display slots; 0 quarantined, 0 validation errors",
   "validation": {
+    "validatorExitCode": 0,
+    "errors": 0,
+    "warnings": 45,
+    "quarantined": 0,
+    "refusals": 0,
     "reviewedNewlinesAndFormatsValid": true,
+    "placeholderMismatches": 0,
+    "tagMismatches": 0,
+    "newlineMismatches": 0,
+    "whitespaceMismatches": 0,
+    "hashMismatches": 0,
+    "botnBleed": 0,
     "optimizedResourceRoundtrip": true,
-    "referenceCountsValid": true
+    "referenceCountsValid": true,
+    "importExportMapsIdentical": true,
+    "nonDisplayBytesIdentical": true,
+    "allCityHash64Valid": true,
+    "retocVerifyPass": true,
+    "retocToLegacyPass": true
   },
   "bossCutsceneRetest": {
     "patchVersion": "0.1.0-draft",
@@ -61,9 +98,12 @@
     "result": "User confirmed Felreq post-boss cutscene completed; no new crash report",
     "crashRootCauseConfirmed": false
   },
-  "releaseGameplayTested": false,
+  "releaseGameplayTested": true,
+  "releaseGameplayScope": "Live verified (-d3d11, fresh save): splash/shader preload, main menu, settings, save-slot picker, new-game setup, world loading, HUD compass, pause menu, and initial quest tracker ('假面' / '寻找幸存者' / sub-objectives) in Chinese; zero tofu boxes, zero crashes.",
+  "repeatedNormalRestartTested": true,
   "completePlaythroughTested": false,
-  "repeatedNormalRestartTested": false,
+  "npcDialogueLiveTested": false,
+  "oldSaveCacheLiveTested": false,
   "containsUserSaves": false,
   "modifiesUserSaves": false,
   "containsDecryptionKey": false,
