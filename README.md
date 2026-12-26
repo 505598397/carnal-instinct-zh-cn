@@ -14,13 +14,16 @@
 1. 退出游戏，并备份自己的存档。
 2. 如果安装过其他汉化，将其补丁文件移出游戏的 `Paks` 文件夹，避免覆盖冲突。保留游戏本体文件。
 3. 将压缩包内 `patch` 文件夹中的 `Carnal_Instinct_UE5` 复制到游戏根目录。
-4. 确认以下四个文件位于 `Carnal_Instinct_UE5/Content/Paks/`，然后启动游戏。
+4. 确认以下**七个文件**位于 `Carnal_Instinct_UE5/Content/Paks/`，然后启动游戏。
 
 ```text
 pakchunk998-IndependentText_P.pak
 pakchunk997-IndependentQuests_P.pak
 pakchunk997-IndependentQuests_P.utoc
 pakchunk997-IndependentQuests_P.ucas
+pakchunk996-IndependentForms_P.pak
+pakchunk996-IndependentForms_P.utoc
+pakchunk996-IndependentForms_P.ucas
 ```
 
 补丁同时提供 `en` 和 `zh-Hans-CN` 两份完全一致的 `Game.locres`（v3），一般无需额外切换游戏语言。文件校验值见 [SHA256SUMS](SHA256SUMS)。本包不附带字体，依赖游戏环境自带的中文字体回退。
@@ -34,6 +37,11 @@ pakchunk997-IndependentQuests_P.ucas
   - 人工复核并修正 22 处夹杂英文/错别字细节（含任务表 `basics` 残留与句式语病），并追加复核修正 24 处残留英文/专名不统一（`Q'tesh`/`克特什`/`奎特什`→`克泰什`、`Q'Tawi`→`克塔维`、`Aadi`→`阿迪兽`、`though`/`surely`/拟声词与 `EEDE9880` 残缺提示句），最终校验 `errors=0`、`quarantined=0`、`refusals=0`。
 - **补齐 91 条玩家可见 `FText`**：从全量 13,913 个 cooked `.uasset` 离线扫描中筛选出 91 条此前遗漏的玩家可见文字（`DSS2` 界面与提示 76 条、`DynamicSex` 提示 8 条、世界交互提示 7 条），排除 ASR 唇形文本、开发日志与插件内部枚举。
 - **任务包纯净重构**：直接从原版游戏 `quest_list`、`quest_objectives`、`quest_sub_objectives` 的 Zen `.uasset` 出发，仅追加新译 `FName`（通过 UE 5.5 `CityHash64` 校验）并更新 930 个已验证的显示槽位索引，导入导出表、依赖表与所有非显示字节与原版 100% 一致，并通过 `retoc verify` 与 `retoc to-legacy --version UE5_5` 回读校验。
+- **补齐 125 个形态与生殖器表纯展示 `StrProperty`（`pakchunk996-IndependentForms_P.{pak,utoc,ucas}`）**：从 `pakchunk1014-Windows.utoc` 中无损提取并重构 `DT_FormUnlocks`（53 个 `FormName_3` + 48 个 `SidePanelDescription_54` 完整种族背景介绍 = **101** 项）与 `DT_DongUnlocks`（11 个 `FormName_3` + 13 个 `Skins_71[].Name_13` = **24** 项）。79 个独立原文全部复用已过审的 Qwen4 终版译文（UTF-16LE 负长度编码），更新 `CookedSerialSize` 与 `ContainerHeader` v4 `ImportedPackages`（6+26），所有非显示字段与导入导出表 100% 逐字节一致，通过 `retoc verify` 与 `retoc to-legacy --version UE5_5`（2/2）。
+- **同类问题全量排查（1,158 张精确 DataTable + 13,913 个 `.uasset`）**：
+  - Gap B：10 张自定义外观 `NameProperty` 表（如 `DT_MakeupColours`、`DT_tattooColours`、`DT_tattooTable` 等）被蓝图直接用于 `EqualEqual_NameName` 比较，属于混合/查找键，本版严格排除以防逻辑损坏。
+  - Gap C：扫描发现 35 个 UI 控件中含 149 处无键 `CultureInvariant` `FText`（其中角色界面可见 `Points Available:`、`Arcana`、`Presence` 等，另有大量未使用的 HQUI 模板默认值）；作为独立后续事项跟踪。
+  - Gap D：未发现遗漏的玩家可见非 32 位十六进制 `FText` 键（0 项）。
 
 ## 当前范围与校验统计
 
@@ -45,14 +53,16 @@ pakchunk997-IndependentQuests_P.ucas
 | 任务表 `quest_list`（68 行） | 100/100 显示字段 + 54 个嵌入 `FText` |
 | 任务表 `quest_objectives`（333 行） | 654/654 显示字段 |
 | 任务表 `quest_sub_objectives`（123 行） | 176/176 显示字段 |
-| `translations/quests.jsonl` | 822 |
+| 形态表 `DT_FormUnlocks`（53 行，绕过 `Game.locres`） | 101/101 `StrProperty`（53 名称 + 48 介绍） |
+| 形态表 `DT_DongUnlocks`（12 行，绕过 `Game.locres`） | 24/24 `StrProperty`（11 名称 + 13 皮肤名） |
+| `translations/quests.jsonl` / `forms.json` | 822 / 125 |
 | `translations/reviewed.json` | 12,877 |
 | 校验脚本错误 / 隔离 / 拒答 | 0 / 0 / 0 |
 
 ### 实机验证范围（诚实说明）
 
-- **已实机验证**：在 `Steam Build v0.7.95.16435`（`-d3d11`、新存档）下完成启动、着色器预载（`预载着色器`）、主菜单、设置（画面/图形/声音/操作）、存档栏选择、新游戏设置、世界加载、HUD 指南针、暂停菜单与初始任务追踪（`假面` / `寻找幸存者` / `调查奇怪的方尖碑` / `搜索西部·北部·南部·中部`）中文显示验证，无方框乱码、无崩溃；连续两次正常启动与关闭退出码均为 `0`；卸载四个补丁文件后恢复原版英文并通过原包归档一致性校验。
-- **尚未覆盖**：完整通关游玩、全量 NPC 对话实机逐句复核、以及已有旧存档的缓存对比实机复测（见下文）。
+- **已实机验证**：在 `Steam Build v0.7.95.16435`（`-d3d11`、新存档）下全部 **7 个补丁文件（`996`/`997`/`998`）** 正常挂载无崩溃，完成启动、着色器预载（`预载着色器`）、主菜单、设置（画面/图形/声音/操作）、存档栏选择（含 `假面`）、新游戏设置、世界加载、HUD 指南针、暂停菜单、物品栏、世界地图、角色界面（`无形者`、`金辉牧团声望: 中立`、属性面板）与初始任务追踪（`假面` / `寻找幸存者` / `调查奇怪的方尖碑` / `搜索西部·北部·南部·中部`）中文显示验证，无方框乱码；连续多次正常启动与关闭退出码均为 `0`；卸载七个补丁文件后恢复原版英文并通过原包归档一致性校验。
+- **尚未覆盖**：完整通关游玩、全量 NPC 对话实机逐句复核、实地打开世界内的形态神龛（`WB_FormScreen` 背景介绍面板）实机截图核验，以及已有旧存档的缓存对比实机复测（见下文）。
 
 ## 为什么少数任务说明或提示仍可能显示英文？
 
@@ -66,12 +76,13 @@ pakchunk997-IndependentQuests_P.ucas
 
 ## 卸载
 
-退出游戏，将安装时添加的四个 `Independent` 文件移出 `Paks` 文件夹即可。不要移除原始 `pakchunk0`、`global` 等游戏文件。若此前通过其他方式修改过存档中的任务文字，卸载资源补丁不会还原这些存档文字。
+退出游戏，将安装时添加的七个 `Independent` 文件（`pakchunk996*`、`pakchunk997*`、`pakchunk998*`）移出 `Paks` 文件夹即可。不要移除原始 `pakchunk0`、`global` 等游戏文件。若此前通过其他方式修改过存档中的任务文字，卸载资源补丁不会还原这些存档文字。
 
 ## 校对与贡献
 
 - [translations/localization.jsonl](translations/localization.jsonl)：15,720 条语言资源的原文、译文、键、哈希与翻译方式。
 - [translations/quests.jsonl](translations/quests.jsonl)：822 条任务相关独立译文。
+- [translations/forms.json](translations/forms.json)：125 条 `DT_FormUnlocks` + `DT_DongUnlocks` 纯展示 `StrProperty` 映射与译文。
 - [translations/reviewed.json](translations/reviewed.json)：12,877 条合并后的英文→中文对照词典。
 - [manifest.json](manifest.json)：本版覆盖统计、引擎限制与校验结果。
 

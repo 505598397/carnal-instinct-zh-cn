@@ -60,6 +60,38 @@
       "internalReferencesPreserved": true
     }
   ],
+  "formsAndDongs": {
+    "patchContainer": "pakchunk996-IndependentForms_P",
+    "sourceChunk": "pakchunk1014-Windows.utoc",
+    "serialization": "UNVERSIONED_PROPERTIES (StrProperty, UTF-16LE negative char count)",
+    "totalSafeFields": 125,
+    "uniqueSources": 79,
+    "tables": [
+      {
+        "table": "DT_FormUnlocks",
+        "rows": 53,
+        "formNameFields": 53,
+        "sidePanelDescriptionFields": 48,
+        "changed": 101,
+        "nonDisplayBytesIdentical": true,
+        "headerMapsIdentical": true,
+        "retocToLegacyPass": true
+      },
+      {
+        "table": "DT_DongUnlocks",
+        "rows": 12,
+        "formNameFields": 11,
+        "skinNameFields": 13,
+        "changed": 24,
+        "nonDisplayBytesIdentical": true,
+        "headerMapsIdentical": true,
+        "retocToLegacyPass": true
+      }
+    ],
+    "excludedGapBNamePropertyTables": 10,
+    "gapCKeylessWidgetFTextOccurrences": 149,
+    "gapDMissingNonHexFTextKeys": 0
+  },
   "knownEngineLimitations": {
     "savegameCaching": true,
     "savegameCachingStruct": "s_quest_savegame (quest_data_11, description_list_15, objective_list_17, objective_data_20)",
@@ -99,7 +131,8 @@
     "crashRootCauseConfirmed": false
   },
   "releaseGameplayTested": true,
-  "releaseGameplayScope": "Live verified (-d3d11, fresh save): splash/shader preload, main menu, settings, save-slot picker, new-game setup, world loading, HUD compass, pause menu, and initial quest tracker ('假面' / '寻找幸存者' / sub-objectives) in Chinese; zero tofu boxes, zero crashes.",
+  "releaseGameplayScope": "Live verified (-d3d11, fresh save): all 7 patch files (996/997/998) mount cleanly with zero crashes and exit code 0; splash/shader preload, main menu, settings, save-slot picker, new-game setup, world loading, HUD compass, pause menu, inventory, world map, character sheet ('无形者', '金辉牧团声望: 中立', stats), and initial quest tracker ('假面' / '寻找幸存者' / sub-objectives) rendered in Chinese with zero tofu boxes. Observed minor untranslated labels on character sheet: 'Points Available:', 'Arcana', 'Presence', 'CARNAL'.",
+  "formShrineSidePanelLiveTested": false,
   "repeatedNormalRestartTested": true,
   "completePlaythroughTested": false,
   "npcDialogueLiveTested": false,
