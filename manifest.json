@@ -7,7 +7,7 @@
   "engine": "Unreal Engine 5.5.4 (CL-40574608)",
   "language": "zh-CN",
   "localizationEntries": 15720,
-  "entriesContainingChinese": 15390,
+  "entriesContainingChinese": 15391,
   "netNewLocalizationEntries": 91,
   "netNewBreakdown": {
     "dss2_player_ui": 76,
@@ -15,9 +15,9 @@
     "world_interact_prompt": 7
   },
   "translationMethods": {
-    "qwen4-low-polish": 14997,
+    "qwen4-low-polish": 14998,
     "qwen4-low-translate": 422,
-    "passthrough": 301
+    "passthrough": 300
   },
   "questsJsonlEntries": 822,
   "questsJsonlMethods": {
@@ -106,7 +106,7 @@
   "validation": {
     "validatorExitCode": 0,
     "errors": 0,
-    "warnings": 44,
+    "warnings": 45,
     "quarantined": 0,
     "refusals": 0,
     "reviewedNewlinesAndFormatsValid": true,
@@ -131,7 +131,7 @@
     "crashRootCauseConfirmed": false
   },
   "releaseGameplayTested": true,
-  "releaseGameplayScope": "Live verified (-d3d11, fresh save): all 7 patch files (996/997/998) mount cleanly with zero crashes and exit code 0; splash/shader preload, main menu, settings, save-slot picker, new-game setup, world loading, HUD compass, pause menu, inventory, world map, character sheet ('无形者', '金辉牧团声望: 中立', stats), and initial quest tracker ('假面' / '寻找幸存者' / sub-objectives) rendered in Chinese with zero tofu boxes. Observed minor untranslated labels on character sheet: 'Points Available:', 'Arcana', 'Presence', 'CARNAL'.",
+  "releaseGameplayScope": "Live verified (-d3d11, fresh save): all 7 patch files (996/997/998) mount cleanly with zero crashes and exit code 0; splash/shader preload, main menu, settings, save-slot picker, new-game setup, world loading, HUD compass, pause menu, inventory, world map, character sheet ('无形者', '金辉牧团声望: 中立', stats), and initial quest tracker ('假面' / '寻找幸存者' / sub-objectives) rendered in Chinese with zero tofu boxes. CARNAL ('5829FD1F') updated to '欲望' in pakchunk998. Observed remaining keyless FText labels on character sheet: 'Points Available:', 'Arcana', 'Presence' (tracked under Gap C).",
   "formShrineSidePanelLiveTested": false,
   "repeatedNormalRestartTested": true,
   "completePlaythroughTested": false,

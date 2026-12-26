@@ -3284,7 +3284,7 @@
 {"namespace":"","key":"C8FAF38A40813F868F74288040137FC0","sourceHash":2822785959,"source":"CONFIRM","target":"确认","method":"qwen4-low-polish"}
 {"namespace":"","key":"D4B6A9CB427B5CFC5300AD89DC6BF009","sourceHash":4129408296,"source":"200","target":"200","method":"passthrough"}
 {"namespace":"","key":"11F174FD4CCD8EFD98687E9F5AE505FA","sourceHash":4113038935,"source":"600","target":"600","method":"passthrough"}
-{"namespace":"","key":"5829FD1F4831CFF7019B25831735AA32","sourceHash":801287922,"source":"CARNAL","target":"CARNAL","method":"passthrough"}
+{"namespace":"","key":"5829FD1F4831CFF7019B25831735AA32","sourceHash":801287922,"source":"CARNAL","target":"欲望","method":"qwen4-low-polish"}
 {"namespace":"","key":"FCA537AA43B288EB596DA29A467637AA","sourceHash":2837192422,"source":"Exp:","target":"经验：","method":"qwen4-low-polish"}
 {"namespace":"","key":"E49B171D432AA9AC029BEEB6F2397FED","sourceHash":349900626,"source":"8","target":"8","method":"passthrough"}
 {"namespace":"","key":"68D4FB5146EEBEE6A3F8A687567BE7B0","sourceHash":3698226219,"source":"10","target":"10","method":"passthrough"}
