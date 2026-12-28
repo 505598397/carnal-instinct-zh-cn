@@ -3187,7 +3187,7 @@
 {"namespace": "", "key": "3CBDE58340258A19531E2495D6954670", "sourceHash": "501C7C9D", "source": "Show/Hide Balls", "target": "显示／隐藏睾丸", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "AD3ADF374ABE504CD1A89882EA536C2A", "sourceHash": "4AA775EF", "source": "1500", "target": "1500", "method": "passthrough"}
 {"namespace": "", "key": "B94BCBB0469FB2BB85FCABA50B8F0796", "sourceHash": "611C148C", "source": "FORMLESS & HUMAN", "target": "无形者与人类", "method": "qwen4-low-polish"}
-{"namespace": "", "key": "EA902E5E45B5DCA8A3AC53AB546EF9D7", "sourceHash": "C36CA22B", "source": "UNLOCK FORM", "target": "解锁形态", "method": "qwen4-low-polish"}
+{"namespace": "", "key": "EA902E5E45B5DCA8A3AC53AB546EF9D7", "sourceHash": "C36CA22B", "source": "UNLOCK FORM", "target": "解锁形态 (UNLOCK)", "method": "qwen4-low-polish-logic-safe"}
 {"namespace": "", "key": "3913015D4DFF2944B89F32A1C418A421", "sourceHash": "0A161328", "source": "Body Type", "target": "体型", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "0F92DA56462FB87F9D6C25BC93A842C0", "sourceHash": "29BF5252", "source": "Feminine", "target": "女性化", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "E3E4EBA647B545EE817B96BAC9FCF22A", "sourceHash": "FEC0C06E", "source": "Masculine", "target": "男性化", "method": "qwen4-low-polish"}
@@ -15249,9 +15249,9 @@
 {"namespace": "", "key": "AA056FA24C3009C0FCB01BB473862C11", "sourceHash": "67E1E568", "source": "{1} - {2}", "target": "{1} - {2}", "method": "passthrough"}
 {"namespace": "", "key": "85E37F824AD42D0CF4E0F48F8DB51550", "sourceHash": "3B1800C2", "source": "Are you sure you want to remove?", "target": "确定要移除吗？", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "46D5FB9B4AD1708DD6EA6BB8842D7CF5", "sourceHash": "78D8C93B", "source": "Already Unlocked", "target": "已解锁", "method": "qwen4-low-polish"}
-{"namespace": "", "key": "5313C83347B4DAAF04E66FA8204FC4E6", "sourceHash": "6F416B43", "source": "TRANSFORM AND CUSTOMISE", "target": "变形与自定义", "method": "qwen4-low-polish"}
+{"namespace": "", "key": "5313C83347B4DAAF04E66FA8204FC4E6", "sourceHash": "6F416B43", "source": "TRANSFORM AND CUSTOMISE", "target": "变形与自定义 (TRANSFORM)", "method": "qwen4-low-polish-logic-safe"}
 {"namespace": "", "key": "A1C3A88F414F11D9639D8592B0F0EB0F", "sourceHash": "67BA4C0F", "source": "The Masculine Body-Type for this Form is unavailable.", "target": "此形态暂不提供男性体型。", "method": "qwen4-low-polish"}
-{"namespace": "", "key": "CED3C6504D9DFC2410A2CB874560B0CB", "sourceHash": "C36CA22B", "source": "UNLOCK FORM", "target": "解锁形态", "method": "qwen4-low-polish"}
+{"namespace": "", "key": "CED3C6504D9DFC2410A2CB874560B0CB", "sourceHash": "C36CA22B", "source": "UNLOCK FORM", "target": "解锁形态 (UNLOCK)", "method": "qwen4-low-polish-logic-safe"}
 {"namespace": "", "key": "23E0C6B54104CA7E8E0AD0A6AD1934C6", "sourceHash": "BCD00D5B", "source": "A relatively rare subtype of Lesser Canid, Jackals are found with surprising frequency in positions of power and wealth throughout Sabu. Despite belonging to the same family as other Lesser Canids the Jackals are seen as a distinct people, primarily due to their physical likeness to the Demigod Anubis. A Jackal's keen hearing and extraordinary sense of smell make them naturally effective at detecting stealthy opponents, whilst their association with Anubis benefits their charisma and aids them in leading others. An obsession with maintaining the purity of the bloodline means that Jackals are particularly inbred and that no significant subtypes exist.", "target": "豺狼人是次级犬人中较为罕见的分支，却常在萨布各地身居高位、坐拥财富。虽然与其他次级犬人同属一系，但因外貌酷似半神阿努比斯，豺狼人被视为独立的族群。他们听觉敏锐、嗅觉非凡，天生擅长揪出潜行之敌；而与阿努比斯的渊源也令他们更具魅力，更易于统领他人。对血统纯正的执念使豺狼人近亲繁衍甚多，也因此未曾分化出明显的亚种。", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "D4DB5B394541F399E81DBBA9FB0974CB", "sourceHash": "50390097", "source": "LOCKED: DISCOVER THIS IN THE WORLD OR VIA QUESTS", "target": "未解锁：在世界的探索中或经由任务发现此项", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "A630EB4F4CBB9259EDC868A2BD7F03C3", "sourceHash": "752810D6", "source": "YOU HAVE UNLOCKED", "target": "你已解锁", "method": "qwen4-low-polish"}
@@ -15512,7 +15512,7 @@
 {"namespace": "", "key": "4A7B01DE41F7BB5169BCB781C816E68F", "sourceHash": "71180DC5", "source": "None", "target": "无", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "F280090643675CADA15F48BD87E138C3", "sourceHash": "71180DC5", "source": "None", "target": "无", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "5F8A702441E3706519DD73BED57942CC", "sourceHash": "71180DC5", "source": "None", "target": "无", "method": "qwen4-low-polish"}
-{"namespace": "", "key": "20D1A2844E4BCDE8FF3EE9B9A9B32774", "sourceHash": "2E5F0A5E", "source": "[Additonal Options to Add]", "target": "[待添加的其他选项]", "method": "qwen4-low-translate"}
+{"namespace": "", "key": "20D1A2844E4BCDE8FF3EE9B9A9B32774", "sourceHash": "2E5F0A5E", "source": "[Additonal Options to Add]", "target": "[Additonal Options to Add]", "method": "passthrough_logic_guard"}
 {"namespace": "", "key": "600F77FF447EF079882B9584820C8458", "sourceHash": "1BF4955C", "source": "[user desktop resolution]", "target": "[user desktop resolution]", "method": "passthrough_logic_guard"}
 {"namespace": "", "key": "463C7D2B4DF2FCDAB548DFA69C87005A", "sourceHash": "72C0D30F", "source": "OPTION MISSING", "target": "缺少选项", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "955C249F47CBA9934B94F79CBBA8FEC6", "sourceHash": "45013E94", "source": "Native AA", "target": "原生抗锯齿", "method": "qwen4-low-polish"}

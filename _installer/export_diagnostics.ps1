@@ -478,7 +478,9 @@ try {
     }
     exit 0
 } finally {
+    $ErrorActionPreference = 'Continue'
     if (Test-Path -LiteralPath $StageRoot) {
-        Remove-Item -LiteralPath $StageRoot -Recurse -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Milliseconds 150
+        try { Remove-Item -LiteralPath $StageRoot -Recurse -Force -ErrorAction SilentlyContinue } catch {}
     }
 }

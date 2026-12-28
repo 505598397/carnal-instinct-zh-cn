@@ -1,6 +1,6 @@
 # Carnal Instinct 简体中文汉化
 
-非官方独立汉化 **v0.3.1-qwen4（2026-12-28，紧急修复战斗攻击失效与内部逻辑键保护热修版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
+非官方独立汉化 **v0.3.2-qwen4（2026-12-28，修复形态神龛解锁/变形按钮与诊断脚本清理异常热修版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
 
 本版在 `v0.2.0-reviewed` 基线上，使用本地 **Qwen4 (`qwen4-35b-a3b-ud-q8_k_xl`, `reasoning_effort=low`)** 完成了：
 1. **全部 15,720 条语言资源**（含 15,629 条基线 + **91 条新增玩家可见 `FText`**）的整体润色与新译，彻底替换原有 10,660 条 Argos 机翻。
@@ -9,7 +9,7 @@
 
 ## 下载与安装
 
-下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.1-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
+下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.2-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
 
 ### 方式一：一键安装（推荐）
 
@@ -42,6 +42,20 @@ pakchunk996-IndependentForms_P.ucas
 
 补丁同时提供 `en` 和 `zh-Hans-CN` 两份完全一致的 `Game.locres`（v3），一般无需额外切换游戏语言。文件校验值见 [SHA256SUMS](SHA256SUMS)。本包不附带字体，依赖游戏环境自带的中文字体回退。
 
+## v0.3.2-qwen4 紧急热修说明
+
+- **修复形态神龛（`WB_FormScreen`）“无法解锁或变形任何角色”Bug（影响 `v0.2.0` / `v0.3.0` / `v0.3.1`）**：
+  - 根因：点击 `Button_UnlockTransform` 时，原版蓝图读取 `Text_UnlockTransform->GetText()` 并转为字符串，先后执行两次不区分大小写的 Kismet `Contains` 判断：`Contains(..., "UNLOCK")`（触发消耗精华解锁弹窗与 `Unlock Form`）和 `Contains(..., "TRANSFORM")`（触发 `Transform`）。纯中文译文不含上述英文子串，导致点击按钮无响应。
+  - 修复：将 3 条键改为保留所需英文子串的双语安全译文：
+    - `CED3C6504D9DFC2410A2CB874560B0CB` / `EA902E5E45B5DCA8A3AC53AB546EF9D7`（`UNLOCK FORM`）→ **`解锁形态 (UNLOCK)`**
+    - `5313C83347B4DAAF04E66FA8204FC4E6`（`TRANSFORM AND CUSTOMISE`）→ **`变形与自定义 (TRANSFORM)`**
+  - 同步将 `20D1A2844E4BCDE8FF3EE9B9A9B32774`（`[Additonal Options to Add]`，编辑器占位符）加入精确逻辑键保护列表；受保护规则总计 **696 个精确键 + 3 个子串守卫 = 699 条**，并接入自动化校验器硬拦截。
+- **修复 `export_diagnostics.ps1` 导出完成后误报 `Access is denied`（退出码 `1`）**：
+  - 根因：`ZipFile::CreateFromDirectory` 刚生成诊断包后，`finally` 块在 `$ErrorActionPreference = 'Stop'` 下删除临时目录 `$StageRoot` 时偶发被杀软/资源管理器短暂占用，引发原生 `Win32Exception` 绕过 `-ErrorAction SilentlyContinue`。
+  - 修复：在 `finally` 中重置 `$ErrorActionPreference = 'Continue'`、等待 `150ms` 并以 `try/catch` 兜底清理。
+- **关于“任务地图图标残留 / 死亡后消失”反馈的核验结论**：
+  - 经排查原版 `bp_quest_actor` / `bp_quest_component` / `bp_quest_marker` / `Minimap_Widget` 与 930 个任务表字段，地图标记生命周期仅依赖 Actor 对象引用，与汉化文本无关；属于 *Carnal Instinct* 原版抢先体验已知 Bug（临时缓解：在任务日志中重新追踪任务，或存档回主菜单重进）。
+
 ## v0.3.1-qwen4 紧急热修说明
 
 - **修复“左键无法攻击、只能右键格挡”致命 Bug（同时修复上游 `v0.2.0` 潜伏缺陷）**：
@@ -70,8 +84,8 @@ pakchunk996-IndependentForms_P.ucas
 | 内容 | 数量 |
 | --- | ---: |
 | 语言资源条目（`Game.locres` v3） | 15,720 |
-| 包含中文的条目 | 14,722 |
-| 受保护的内部枚举 / 蓝图逻辑键（保持英文） | 695（134 个枚举 676 键 + 19 个非枚举键） |
+| 包含中文的条目 | 14,721 |
+| 受保护的内部枚举 / 蓝图逻辑键（保持英文） | 696 精确键 + 3 子串守卫（134 个枚举 676 键 + 20 个非枚举键 + 3 个 `UNLOCK`/`TRANSFORM`） |
 | 相对 v0.2.0 净新增玩家可见 `FText` | 91 |
 | 任务表 `quest_list`（68 行） | 100/100 显示字段 + 54 个嵌入 `FText` |
 | 任务表 `quest_objectives`（333 行） | 654/654 显示字段 |
@@ -79,7 +93,7 @@ pakchunk996-IndependentForms_P.ucas
 | 形态表 `DT_FormUnlocks`（53 行，绕过 `Game.locres`） | 101/101 `StrProperty`（53 名称 + 48 介绍） |
 | 形态表 `DT_DongUnlocks`（12 行，绕过 `Game.locres`） | 24/24 `StrProperty`（11 名称 + 13 皮肤名） |
 | `translations/quests.jsonl` / `forms.json` | 822 / 125 |
-| `translations/reviewed.json` | 12,394 |
+| `translations/reviewed.json` | 12,393 |
 | 校验脚本错误 / 隔离 / 拒答 | 0 / 0 / 0 |
 
 ### 实机验证范围（诚实说明）
@@ -116,7 +130,7 @@ pakchunk996-IndependentForms_P.ucas
 - [translations/localization.jsonl](translations/localization.jsonl)：15,720 条语言资源的原文、译文、键、哈希与翻译方式。
 - [translations/quests.jsonl](translations/quests.jsonl)：822 条任务相关独立译文。
 - [translations/forms.json](translations/forms.json)：125 条 `DT_FormUnlocks` + `DT_DongUnlocks` 纯展示 `StrProperty` 映射与译文。
-- [translations/reviewed.json](translations/reviewed.json)：12,394 条合并后的英文→中文对照词典。
+- [translations/reviewed.json](translations/reviewed.json)：12,393 条合并后的英文→中文对照词典。
 - [manifest.json](manifest.json)：本版覆盖统计、引擎限制与校验结果。
 
 欢迎通过 Issue 或 Pull Request 提交英文原文、建议译文和出现位置。修改译文文件不会直接改变已打包的二进制补丁，需要重新构建。

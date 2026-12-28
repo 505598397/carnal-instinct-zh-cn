@@ -1,13 +1,13 @@
 {
   "name": "Carnal Instinct Independent zh-CN",
-  "version": "0.3.1-qwen4",
+  "version": "0.3.2-qwen4",
   "releaseDate": "2026-12-28",
   "testedGameBuild": "Steam Build v0.7.95.16435",
   "defaultGameIniProjectVersion": "0.5.01",
   "engine": "Unreal Engine 5.5.4 (CL-40574608)",
   "language": "zh-CN",
   "localizationEntries": 15720,
-  "entriesContainingChinese": 14722,
+  "entriesContainingChinese": 14721,
   "netNewLocalizationEntries": 91,
   "netNewBreakdown": {
     "dss2_player_ui": 76,
@@ -15,12 +15,13 @@
     "world_interact_prompt": 7
   },
   "protectedLogicKeys": {
-    "total": 695,
+    "total": 696,
     "protectedEnumAssets": 134,
     "localizedUserDefinedEnums": 138,
     "protectedEnumUniqueKeys": 676,
-    "explicitNonEnumKeys": 19,
-    "revertedFromChinese": 669,
+    "explicitNonEnumKeys": 20,
+    "substringGuardKeys": 3,
+    "revertedFromChinese": 670,
     "alreadyEnglish": 26,
     "allowlistUiEnums": [
       "DynamicCombatSystem/Enumerations/E_StatType.uasset",
@@ -28,12 +29,33 @@
       "RPG_InventorySystem/ItemsData/Enums/E_ItemRarity.uasset",
       "RPG_InventorySystem/ItemsData/Enums/E_ItemType.uasset"
     ],
-    "allowlistUniqueKeys": 68
+    "allowlistUniqueKeys": 68,
+    "substringGuards": [
+      {
+        "key": "CED3C6504D9DFC2410A2CB874560B0CB",
+        "requiredSubstring": "UNLOCK",
+        "target": "解锁形态 (UNLOCK)",
+        "asset": "RPG_InventorySystem/UI/Forms/WB_FormScreen.uasset"
+      },
+      {
+        "key": "EA902E5E45B5DCA8A3AC53AB546EF9D7",
+        "requiredSubstring": "UNLOCK",
+        "target": "解锁形态 (UNLOCK)",
+        "asset": "RPG_InventorySystem/UI/Forms/WB_FormScreen.uasset"
+      },
+      {
+        "key": "5313C83347B4DAAF04E66FA8204FC4E6",
+        "requiredSubstring": "TRANSFORM",
+        "target": "变形与自定义 (TRANSFORM)",
+        "asset": "RPG_InventorySystem/UI/Forms/WB_FormScreen.uasset"
+      }
+    ]
   },
   "translationMethods": {
-    "qwen4-low-polish": 14434,
-    "qwen4-low-translate": 316,
-    "passthrough_logic_guard": 695,
+    "qwen4-low-polish": 14431,
+    "qwen4-low-polish-logic-safe": 3,
+    "qwen4-low-translate": 315,
+    "passthrough_logic_guard": 696,
     "passthrough": 275
   },
   "questsJsonlEntries": 822,
@@ -43,7 +65,7 @@
     "passthrough": 2,
     "reviewed-sol61": 1
   },
-  "reviewedJsonKeys": 12394,
+  "reviewedJsonKeys": 12393,
   "glossaryTerms": 3387,
   "quests": [
     {
@@ -119,7 +141,7 @@
     "draft": "Argos Translate en_zh 1.9 + GPT-6.1-sol subagent (v0.2.0-reviewed baseline)",
     "holisticPolishAndNew": "qwen4-35b-a3b-ud-q8_k_xl (local OpenAI-compatible, reasoning_effort=low, single-concurrency)"
   },
-  "status": "Hotfix v0.3.1-qwen4: reverted 695 internal UserDefinedEnum and Blueprint logic keys to verbatim English (fixes dead left-click attack caused by E_MontageAction, plus graphics commands, radial menu, DSS2, save slot names, and FormScreen lookups); 0 quarantined, 0 validation errors",
+  "status": "Hotfix v0.3.2-qwen4: preserves required UNLOCK/TRANSFORM substrings for WB_FormScreen buttons (fixes unresponsive Form Shrine unlock/transform), adds editor placeholder logic guard ([Additonal Options to Add], 696 exact + 3 substring guards total), and fixes export_diagnostics.ps1 finally-block Remove-Item false failure; 0 quarantined, 0 validation errors",
   "validation": {
     "validatorExitCode": 0,
     "errors": 0,
@@ -148,8 +170,8 @@
     "result": "User confirmed Felreq post-boss cutscene completed; no new crash report",
     "crashRootCauseConfirmed": false
   },
-  "releaseGameplayTested": true,
-  "releaseGameplayScope": "Live verified v0.3.1-qwen4 (-d3d11, fresh save, full patch stack): splash/shader preload ('预载着色器'), main menu, save-slot picker, new-game setup (skip prologue), world loading, HUD compass, initial quest tracker ('假面' / '寻找幸存者' / sub-objectives), COMBAT sequence (left-click DrawWeapon + repeated left-click slashes #2/#3/#4 with stamina drop and forward lunge + right-click Block guard stance + immediate post-block left-click slash #5 + Space Roll with stamina drop), Radial Menu ('Tab', 8 logic-protected English item names + crisp Chinese center description), Inventory, Pause Menu, and Character Sheet ('无形者', '欲望 1', '可用点数：3', '奥术', '存在感', E_StatType Chinese stats, '金辉牧团声望 中立') with zero tofu boxes, clean exit code 0, clean uninstall, and archive integrity audit PASS.",
+  "releaseGameplayTested": false,
+  "releaseGameplayScope": "Inherited v0.3.1-qwen4 live verification (-d3d11, fresh save, full patch stack): splash/shader preload, main menu, save-slot picker, new-game setup, world loading, HUD compass, initial quest tracker, full combat loop (DrawWeapon + LMB slashes + RMB block + post-block LMB + Space roll), Radial Menu, Inventory, Pause Menu, and Character Sheet. v0.3.2-qwen4 modifies only 3 WB_FormScreen button labels (preserving UNLOCK/TRANSFORM substrings required by Kismet Contains checks) and 1 editor placeholder key ([Additonal Options to Add]); round-trip LocRes verified, Form Shrine in-world button click retest pending.",
   "formShrineSidePanelLiveTested": false,
   "repeatedNormalRestartTested": true,
   "completePlaythroughTested": false,
