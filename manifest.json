@@ -1,13 +1,13 @@
 {
   "name": "Carnal Instinct Independent zh-CN",
-  "version": "0.3.2-qwen4",
+  "version": "0.3.3-qwen4",
   "releaseDate": "2026-12-28",
   "testedGameBuild": "Steam Build v0.7.95.16435",
   "defaultGameIniProjectVersion": "0.5.01",
   "engine": "Unreal Engine 5.5.4 (CL-40574608)",
   "language": "zh-CN",
   "localizationEntries": 15720,
-  "entriesContainingChinese": 14721,
+  "entriesContainingChinese": 14717,
   "netNewLocalizationEntries": 91,
   "netNewBreakdown": {
     "dss2_player_ui": 76,
@@ -15,14 +15,14 @@
     "world_interact_prompt": 7
   },
   "protectedLogicKeys": {
-    "total": 696,
+    "total": 704,
     "protectedEnumAssets": 134,
     "localizedUserDefinedEnums": 138,
     "protectedEnumUniqueKeys": 676,
-    "explicitNonEnumKeys": 20,
-    "substringGuardKeys": 3,
-    "revertedFromChinese": 670,
-    "alreadyEnglish": 26,
+    "explicitNonEnumKeys": 28,
+    "substringGuardKeys": 7,
+    "revertedFromChinese": 674,
+    "alreadyEnglish": 30,
     "allowlistUiEnums": [
       "DynamicCombatSystem/Enumerations/E_StatType.uasset",
       "RPG_InventorySystem/ItemsData/Enums/E_BuffEffectCategory.uasset",
@@ -48,15 +48,39 @@
         "requiredSubstring": "TRANSFORM",
         "target": "变形与自定义 (TRANSFORM)",
         "asset": "RPG_InventorySystem/UI/Forms/WB_FormScreen.uasset"
+      },
+      {
+        "key": "314F87D945FE02787FB64D93CC9D159E",
+        "requiredSubstring": "DLAA",
+        "target": "原生抗锯齿（DLAA）",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
+      },
+      {
+        "key": "3AD38E6640FDAD67262FE1A9C334E687",
+        "requiredSubstring": "NVIDIA DLSS",
+        "target": "NVIDIA DLSS 帧生成",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
+      },
+      {
+        "key": "6C4777B0461C591B643F62B7E0082BB9",
+        "requiredSubstring": "AMD FSR",
+        "target": "AMD FSR 帧生成",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
+      },
+      {
+        "key": "0AA585884F2B044286D82EAFB9133AE9",
+        "requiredSubstring": "Intel XeFG",
+        "target": "Intel XeFG 帧生成",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
       }
     ]
   },
   "translationMethods": {
-    "qwen4-low-polish": 14431,
+    "qwen4-low-polish": 14430,
     "qwen4-low-polish-logic-safe": 3,
-    "qwen4-low-translate": 315,
-    "passthrough_logic_guard": 696,
-    "passthrough": 275
+    "qwen4-low-translate": 311,
+    "passthrough_logic_guard": 704,
+    "passthrough": 272
   },
   "questsJsonlEntries": 822,
   "questsJsonlMethods": {
@@ -65,7 +89,7 @@
     "passthrough": 2,
     "reviewed-sol61": 1
   },
-  "reviewedJsonKeys": 12393,
+  "reviewedJsonKeys": 12385,
   "glossaryTerms": 3387,
   "quests": [
     {
@@ -141,7 +165,7 @@
     "draft": "Argos Translate en_zh 1.9 + GPT-6.1-sol subagent (v0.2.0-reviewed baseline)",
     "holisticPolishAndNew": "qwen4-35b-a3b-ud-q8_k_xl (local OpenAI-compatible, reasoning_effort=low, single-concurrency)"
   },
-  "status": "Hotfix v0.3.2-qwen4: preserves required UNLOCK/TRANSFORM substrings for WB_FormScreen buttons (fixes unresponsive Form Shrine unlock/transform), adds editor placeholder logic guard ([Additonal Options to Add], 696 exact + 3 substring guards total), and fixes export_diagnostics.ps1 finally-block Remove-Item false failure; 0 quarantined, 0 validation errors",
+  "status": "Hotfix v0.3.3-qwen4: restores NiceSettingsMenu Reflex/Boost/XeLL/AntiLag English keywords required by WB_Master_SettingsMenu Contains() checks (704 exact protected keys + 7 substring guards), aligns pakchunk996 FIoContainerHeader.ContainerId to TocHeader.ContainerId (0x99bde291e3f700b9); 0 quarantined, 0 validation errors",
   "validation": {
     "validatorExitCode": 0,
     "errors": 0,

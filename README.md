@@ -1,6 +1,6 @@
 # Carnal Instinct 简体中文汉化
 
-非官方独立汉化 **v0.3.2-qwen4（2026-12-28，修复形态神龛解锁/变形按钮与诊断脚本清理异常热修版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
+非官方独立汉化 **v0.3.3-qwen4（2026-12-28，修复 NiceSettings 延迟/帧生成关键词判定与 `pakchunk996` `ContainerId` 对齐热修版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
 
 本版在 `v0.2.0-reviewed` 基线上，使用本地 **Qwen4 (`qwen4-35b-a3b-ud-q8_k_xl`, `reasoning_effort=low`)** 完成了：
 1. **全部 15,720 条语言资源**（含 15,629 条基线 + **91 条新增玩家可见 `FText`**）的整体润色与新译，彻底替换原有 10,660 条 Argos 机翻。
@@ -9,7 +9,7 @@
 
 ## 下载与安装
 
-下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.2-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
+下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.3-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
 
 ### 方式一：一键安装（推荐）
 
@@ -41,6 +41,16 @@ pakchunk996-IndependentForms_P.ucas
 ```
 
 补丁同时提供 `en` 和 `zh-Hans-CN` 两份完全一致的 `Game.locres`（v3），一般无需额外切换游戏语言。文件校验值见 [SHA256SUMS](SHA256SUMS)。本包不附带字体，依赖游戏环境自带的中文字体回退。
+
+## v0.3.3-qwen4 紧急热修说明
+
+- **修复 NiceSettings 延迟/帧生成选项 4 个关键词被破坏（影响 `v0.3.0` / `v0.3.1` / `v0.3.2`）**：
+  - 根因：`WB_Master_SettingsMenu::ExecuteUbergraph` 读取 `WB_Master_OptionSwitcher` 本地化文本执行 `Contains("nvidia")` / `Contains("reflex")` / `Contains("boost")` / `Contains("intel")` / `Contains("xell")` / `Contains("amd")` / `Contains("anti lag")` / `Contains("dlss")` / `Contains("fsr")` / `Contains("xess")` / `Contains("tsr")` / `Contains("dlaa")`。此前 `NVIDIA Reflex`（误译 `英伟达 Reflex` 缺 `nvidia`）、`NVIDIA Reflex with Boost`（缺 `boost`）、`Intel XeLL 2`（缺 `intel`）、`AMD Anti Lag 2`（缺 `anti lag`）破坏了蓝图判定，导致 RTX 4060 在开启 `r.Streamline.Load.DLSSG=1` 时可能异常关闭 Reflex。
+  - 修复：将上述 4 键与 `NVIDIA DLSS` / `AMD FSR` / `Intel XeSS` / `TSR` 共 8 键纳入精确逻辑键保护（总计 **704 个精确键**）；将 `Native AA (DLAA)`、`NVIDIA DLSS Frame Generation`、`AMD FSR Frame Generation`、`Intel XeFG` 纳入子串守卫（总计 **7 个子串守卫**），并接入校验器硬拦截。
+- **修复 `pakchunk996-IndependentForms_P` 的 `FIoContainerHeader.ContainerId` 与 `.utoc` 头不一致**：
+  - 对齐为 `TocHeader.ContainerId == FIoContainerHeader.ContainerId == ContainerHeaderChunkId[0..8]`（`0x99bde291e3f700b9`），并在 `build_forms_patch.py --verify` 中新增硬校验。
+- **关于玩家提交的两份 D3D12 崩溃诊断包（诚实说明）**：
+  - 崩溃 #1（`FSceneViewState_Destroy` `+0x28b19e3` 读取 `0xffffffffffffffff`，同时 `GameThread` 位于 Streamline DLSS-G `190_E658703`）；崩溃 #2（`FMallocBinned2` `+0x11268f1` 堆空闲链表损坏）。上述堆栈同时高度吻合 UE 5.5 D3D12 + NVIDIA Streamline DLSS 帧生成（`r.Streamline.Load.DLSSG=1`）在双显卡笔记本/虚拟显示器/电池供电模式下的稳定性问题。建议先升级至 `v0.3.3-qwen4`；若仍闪退，请尝试暂时关闭帧生成、插电运行或添加 `-d3d11` 启动参数。
 
 ## v0.3.2-qwen4 紧急热修说明
 
@@ -84,8 +94,8 @@ pakchunk996-IndependentForms_P.ucas
 | 内容 | 数量 |
 | --- | ---: |
 | 语言资源条目（`Game.locres` v3） | 15,720 |
-| 包含中文的条目 | 14,721 |
-| 受保护的内部枚举 / 蓝图逻辑键（保持英文） | 696 精确键 + 3 子串守卫（134 个枚举 676 键 + 20 个非枚举键 + 3 个 `UNLOCK`/`TRANSFORM`） |
+| 包含中文的条目 | 14,717 |
+| 受保护的内部枚举 / 蓝图逻辑键（保持英文） | 704 精确键 + 7 子串守卫（134 个枚举 676 键 + 28 个非枚举键 + 7 个子串守卫） |
 | 相对 v0.2.0 净新增玩家可见 `FText` | 91 |
 | 任务表 `quest_list`（68 行） | 100/100 显示字段 + 54 个嵌入 `FText` |
 | 任务表 `quest_objectives`（333 行） | 654/654 显示字段 |
@@ -93,7 +103,7 @@ pakchunk996-IndependentForms_P.ucas
 | 形态表 `DT_FormUnlocks`（53 行，绕过 `Game.locres`） | 101/101 `StrProperty`（53 名称 + 48 介绍） |
 | 形态表 `DT_DongUnlocks`（12 行，绕过 `Game.locres`） | 24/24 `StrProperty`（11 名称 + 13 皮肤名） |
 | `translations/quests.jsonl` / `forms.json` | 822 / 125 |
-| `translations/reviewed.json` | 12,393 |
+| `translations/reviewed.json` | 12,385 |
 | 校验脚本错误 / 隔离 / 拒答 | 0 / 0 / 0 |
 
 ### 实机验证范围（诚实说明）
@@ -130,7 +140,7 @@ pakchunk996-IndependentForms_P.ucas
 - [translations/localization.jsonl](translations/localization.jsonl)：15,720 条语言资源的原文、译文、键、哈希与翻译方式。
 - [translations/quests.jsonl](translations/quests.jsonl)：822 条任务相关独立译文。
 - [translations/forms.json](translations/forms.json)：125 条 `DT_FormUnlocks` + `DT_DongUnlocks` 纯展示 `StrProperty` 映射与译文。
-- [translations/reviewed.json](translations/reviewed.json)：12,393 条合并后的英文→中文对照词典。
+- [translations/reviewed.json](translations/reviewed.json)：12,385 条合并后的英文→中文对照词典。
 - [manifest.json](manifest.json)：本版覆盖统计、引擎限制与校验结果。
 
 欢迎通过 Issue 或 Pull Request 提交英文原文、建议译文和出现位置。修改译文文件不会直接改变已打包的二进制补丁，需要重新构建。

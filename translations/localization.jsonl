@@ -15523,15 +15523,15 @@
 {"namespace": "", "key": "DD7537E44BC211BB09F206800949A380", "sourceHash": "BAEB9C29", "source": "Ultra Performance", "target": "超级性能", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "314F87D945FE02787FB64D93CC9D159E", "sourceHash": "A2A09BA5", "source": "Native AA (DLAA)", "target": "原生抗锯齿（DLAA）", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "D09739634BD7D7443C1C2E9C188ED22A", "sourceHash": "31EBEF0D", "source": "Off", "target": "关闭", "method": "qwen4-low-polish"}
-{"namespace": "", "key": "161AE45642EA788FF7B9EEBBB2C76E75", "sourceHash": "FE059410", "source": "TSR", "target": "TSR", "method": "qwen4-low-translate"}
-{"namespace": "", "key": "0C4DFCAB4EF8CFBF05FF70BBAB8E9AB2", "sourceHash": "C5203DE9", "source": "Intel XeSS", "target": "Intel XeSS", "method": "passthrough"}
-{"namespace": "", "key": "BAF5D25049008ABDED537C946C3518AB", "sourceHash": "F991E1E9", "source": "AMD FSR", "target": "AMD FSR", "method": "passthrough"}
-{"namespace": "", "key": "A1F9BB1E48751DC974758A8E9D6A4BB2", "sourceHash": "782BA415", "source": "NVIDIA DLSS", "target": "NVIDIA DLSS", "method": "passthrough"}
+{"namespace": "", "key": "161AE45642EA788FF7B9EEBBB2C76E75", "sourceHash": "FE059410", "source": "TSR", "target": "TSR", "method": "passthrough_logic_guard"}
+{"namespace": "", "key": "0C4DFCAB4EF8CFBF05FF70BBAB8E9AB2", "sourceHash": "C5203DE9", "source": "Intel XeSS", "target": "Intel XeSS", "method": "passthrough_logic_guard"}
+{"namespace": "", "key": "BAF5D25049008ABDED537C946C3518AB", "sourceHash": "F991E1E9", "source": "AMD FSR", "target": "AMD FSR", "method": "passthrough_logic_guard"}
+{"namespace": "", "key": "A1F9BB1E48751DC974758A8E9D6A4BB2", "sourceHash": "782BA415", "source": "NVIDIA DLSS", "target": "NVIDIA DLSS", "method": "passthrough_logic_guard"}
 {"namespace": "", "key": "A2F38E0E4874859E3023FDB30C38E364", "sourceHash": "31EBEF0D", "source": "Off", "target": "关闭", "method": "qwen4-low-polish"}
-{"namespace": "", "key": "F725D1A848BC781416F7C59553A872F4", "sourceHash": "A3453E79", "source": "Intel XeLL 2", "target": "英特尔 XeLL 2", "method": "qwen4-low-translate"}
-{"namespace": "", "key": "6CCFFB9441B5D6B47E8FD68CF8CCF6DE", "sourceHash": "0017B60C", "source": "AMD Anti Lag 2", "target": "AMD 抗延迟 2", "method": "qwen4-low-translate"}
-{"namespace": "", "key": "78C1FAE647CD365E1FB1B790ED783BBF", "sourceHash": "B03ECE1E", "source": "NVIDIA Reflex", "target": "英伟达 Reflex", "method": "qwen4-low-translate"}
-{"namespace": "", "key": "F77F581648BDD63CC35C6A8A2047D64B", "sourceHash": "26DF497E", "source": "NVIDIA Reflex with Boost", "target": "NVIDIA Reflex 增强", "method": "qwen4-low-polish"}
+{"namespace": "", "key": "F725D1A848BC781416F7C59553A872F4", "sourceHash": "A3453E79", "source": "Intel XeLL 2", "target": "Intel XeLL 2", "method": "passthrough_logic_guard"}
+{"namespace": "", "key": "6CCFFB9441B5D6B47E8FD68CF8CCF6DE", "sourceHash": "0017B60C", "source": "AMD Anti Lag 2", "target": "AMD Anti Lag 2", "method": "passthrough_logic_guard"}
+{"namespace": "", "key": "78C1FAE647CD365E1FB1B790ED783BBF", "sourceHash": "B03ECE1E", "source": "NVIDIA Reflex", "target": "NVIDIA Reflex", "method": "passthrough_logic_guard"}
+{"namespace": "", "key": "F77F581648BDD63CC35C6A8A2047D64B", "sourceHash": "26DF497E", "source": "NVIDIA Reflex with Boost", "target": "NVIDIA Reflex with Boost", "method": "passthrough_logic_guard"}
 {"namespace": "", "key": "0AA585884F2B044286D82EAFB9133AE9", "sourceHash": "2E00C26E", "source": "Intel XeFG", "target": "Intel XeFG 帧生成", "method": "qwen4-low-translate"}
 {"namespace": "", "key": "6C4777B0461C591B643F62B7E0082BB9", "sourceHash": "EEBBFE26", "source": "AMD FSR Frame Generation", "target": "AMD FSR 帧生成", "method": "qwen4-low-polish"}
 {"namespace": "", "key": "3AD38E6640FDAD67262FE1A9C334E687", "sourceHash": "E6B8B345", "source": "NVIDIA DLSS Frame Generation", "target": "NVIDIA DLSS 帧生成", "method": "qwen4-low-polish"}
