@@ -93,7 +93,16 @@ pakchunk996-IndependentForms_P.ucas
 2. **原游戏 `FText` GUID 碰撞（6 组）**：原游戏在多个不同资源中复用了相同的 `(namespace, key)` GUID（例如 `46F3B5964E1F608B3CC452907AF88D84` 被 `Return to Damaris` / `Return to Moswen` / `Return to mission area` 共用，`5727918746AD848557F5F983DE227854` 被 4 条径向/外观解锁提示共用）。单个 `Game.locres` 文件对同一 `(namespace, key)` 只能保存一条 `sourceHash`，因此其余变体会回退为英文。
 3. **15 条蓝图硬编码字面量**：全量扫描发现 3 条 `EX_TextConst`（`CultureInvariant`）与 12 条玩家可见蓝图 `EX_StringConst` 字面量无法由 `Game.locres` 覆盖。为避免修改 cooked 蓝图字节码引发跳转偏移崩溃风险，本版未直接改写这些蓝图资源。
 
-## 崩溃排查说明
+## 崩溃排查与一键导出诊断日志
+
+### 遇到 Bug 一键导出诊断日志
+
+如果遇到攻击/交互异常、闪退、界面错乱或与其他 Mod 冲突，双击根目录下的 `一键导出诊断日志.bat`（或静默执行 `powershell -NoProfile -ExecutionPolicy Bypass -File _installer\export_diagnostics.ps1 -GameDir "<游戏根目录>" -OutDir "<输出目录>" -NonInteractive`）：
+- **100% 只读**：不修改游戏文件或存档。
+- **自动脱敏与隐私保护**：严格排除 `.sav` 存档、`.dmp` 内存转储与截图；所有日志/配置/JSON 中的用户名、电脑名与个人目录路径均自动脱敏。
+- 在当前目录生成 `CarnalInstinct-Diag-时间.zip`（含系统信息、主程序哈希、Paks/冲突 Mod 清单、补丁校验状态、最新日志/配置/崩溃 XML 文本与可选玩家备注），提交 Issue 时附上该压缩包即可。
+
+### 历史崩溃记录
 
 沿用 `v0.2.0-reviewed` 的记录：曾有玩家反馈在旧版中击败费尔雷克后进入对话动画时偶发崩溃，但后续使用独立存档副本复测已完成过场且未复现。**未确认偶发崩溃根因，本版不宣称修复崩溃。** 如遇崩溃，请保留自己的 `SaveGames` 并附带游戏版本、触发操作与报错信息反馈。
 
