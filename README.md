@@ -1,6 +1,6 @@
 # Carnal Instinct 简体中文汉化
 
-非官方独立汉化 **v0.3.0-qwen4（2026-12-26，全量千问4整体润色与补漏测试版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
+非官方独立汉化 **v0.3.1-qwen4（2026-12-28，紧急修复战斗攻击失效与内部逻辑键保护热修版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
 
 本版在 `v0.2.0-reviewed` 基线上，使用本地 **Qwen4 (`qwen4-35b-a3b-ud-q8_k_xl`, `reasoning_effort=low`)** 完成了：
 1. **全部 15,720 条语言资源**（含 15,629 条基线 + **91 条新增玩家可见 `FText`**）的整体润色与新译，彻底替换原有 10,660 条 Argos 机翻。
@@ -9,7 +9,7 @@
 
 ## 下载与安装
 
-下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.0-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
+下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.1-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
 
 ### 方式一：一键安装（推荐）
 
@@ -42,6 +42,14 @@ pakchunk996-IndependentForms_P.ucas
 
 补丁同时提供 `en` 和 `zh-Hans-CN` 两份完全一致的 `Game.locres`（v3），一般无需额外切换游戏语言。文件校验值见 [SHA256SUMS](SHA256SUMS)。本包不附带字体，依赖游戏环境自带的中文字体回退。
 
+## v0.3.1-qwen4 紧急热修说明
+
+- **修复“左键无法攻击、只能右键格挡”致命 Bug（同时修复上游 `v0.2.0` 潜伏缺陷）**：
+  - 根因：`MontageManagerComponent` 调用 `GetEnumeratorUserFriendlyName(E_MontageAction)` → `Conv_StringToName` → `GetDataTableRowFromName(DT_Player_* / DT_*AI*)`，而原版 DataTable `RowName` 为英文原名（`LightAttack`、`HeavyAttack`、`RollForward`、`DrawWeapon`、`Block`、`Parry`、`Death`、`Execute` 等）。`v0.2.0` 已误译 12 个单词条目，`v0.3.0` 补译了其余 17 个驼峰条目，导致第一次左键攻击就无法查到攻击蒙太奇。
+  - 修复：保留全部 **134 个内部 `UserDefinedEnum`**（共 **676 个键**，含 `E_MontageAction` 29、`E_WeaponSubtype` 11、`E_GraphicsCommandTemplates` 8、`E_Menus` 3、`E_Sounds` 5、`E_Gender` 3、`E_DynamicSex_Progress` 5、`E_ClimaxValueType` 4、`e_cageID` 5、`enum_quest_result` 3、`E_Activity` 8、`E_ApplyEffectMethod` 2、`E_EffectType` 10、`E_SaveType` 4、`E_AutosaveTimer` 4、`E_FormTreeTypes` 11、`E_ItemSlot` 22 等）及 **19 个非枚举蓝图逻辑键**（`r.DepthOfFieldQuality {1}`、`[user desktop resolution]`、`Custom`、`Unlimited`、以及 `DT_Menu` 中被 `AC_RadialMenu::HandleItemSelected` / `W_MenuItem` 用作 `SwitchString` / `RowName` 查找的 7+7 个 `DisplayName` 键）为**英文原文**；合计 **695 个受保护逻辑键**（其中 669 个由中文回退为英文、26 个原为英文）。
+  - 保留 **4 个经核验为纯 UI 展示的枚举**（共 68 键）继续显示中文：`E_StatType`（46）、`E_ItemRarity`（7）、`E_ItemType`（11）、`E_BuffEffectCategory`（4）。径向菜单**说明文本（Description）**仍保持中文。
+  - 新增自动化守卫校验：若后续译文再次误译上述 695 个逻辑键，校验器直接报错拦截。
+
 ## v0.3.0-qwen4 更新日志
 
 - **全量 Qwen4 整体润色**：基于 `v0.2.0-reviewed` 与 3,387 条术语表，对全部 `localization.jsonl`（14,998 条润色 + 422 条新译 + 300 条纯数字/占位符透传）和全部任务表字段（984 条润色 + 13 条新译 + 2 条透传）完成单并发整体润色。
@@ -62,7 +70,8 @@ pakchunk996-IndependentForms_P.ucas
 | 内容 | 数量 |
 | --- | ---: |
 | 语言资源条目（`Game.locres` v3） | 15,720 |
-| 包含中文的条目 | 15,391 |
+| 包含中文的条目 | 14,722 |
+| 受保护的内部枚举 / 蓝图逻辑键（保持英文） | 695（134 个枚举 676 键 + 19 个非枚举键） |
 | 相对 v0.2.0 净新增玩家可见 `FText` | 91 |
 | 任务表 `quest_list`（68 行） | 100/100 显示字段 + 54 个嵌入 `FText` |
 | 任务表 `quest_objectives`（333 行） | 654/654 显示字段 |
@@ -70,12 +79,12 @@ pakchunk996-IndependentForms_P.ucas
 | 形态表 `DT_FormUnlocks`（53 行，绕过 `Game.locres`） | 101/101 `StrProperty`（53 名称 + 48 介绍） |
 | 形态表 `DT_DongUnlocks`（12 行，绕过 `Game.locres`） | 24/24 `StrProperty`（11 名称 + 13 皮肤名） |
 | `translations/quests.jsonl` / `forms.json` | 822 / 125 |
-| `translations/reviewed.json` | 12,877 |
+| `translations/reviewed.json` | 12,394 |
 | 校验脚本错误 / 隔离 / 拒答 | 0 / 0 / 0 |
 
 ### 实机验证范围（诚实说明）
 
-- **已实机验证**：在 `Steam Build v0.7.95.16435`（`-d3d11`、新存档）下全部 **7 个补丁文件（`996`/`997`/`998`）** 正常挂载无崩溃，完成启动、着色器预载（`预载着色器`）、主菜单、设置（画面/图形/声音/操作）、存档栏选择（含 `假面`）、新游戏设置、世界加载、HUD 指南针、暂停菜单、物品栏、世界地图、角色界面（`无形者`、`金辉牧团声望: 中立`、属性面板）与初始任务追踪（`假面` / `寻找幸存者` / `调查奇怪的方尖碑` / `搜索西部·北部·南部·中部`）中文显示验证，无方框乱码；连续多次正常启动与关闭退出码均为 `0`；卸载七个补丁文件后恢复原版英文并通过原包归档一致性校验。
+- **已实机验证（`v0.3.1-qwen4`）**：在 `Steam Build v0.7.95.16435`（`-d3d11`、新存档、跳过序章进入大世界）下正常挂载无崩溃，完成启动、着色器预载（`预载着色器`）、主菜单、存档栏选择、新游戏设置、世界加载、HUD 指南针与初始任务追踪（`假面` / `寻找幸存者` / `调查奇怪的方尖碑` / `搜索西部·北部·南部·中部`）、**完整战斗循环**（左键第 1 下自动拔剑 `DrawWeapon` → 连续左键挥砍 #2/#3/#4 并伴随耐力下降与前移 → 右键格挡防御姿态 → 松开格挡后立即左键挥砍 #5 → `Space` 翻滚闪避）、**径向菜单**（`Tab`，8 个受保护英文条目名 + 中文中心说明 `此处显示当前悬停项目的描述。`）、物品栏、暂停菜单与角色界面（`无形者`、`欲望 1`、`可用点数：3`、`奥术`、`存在感`、`E_StatType` 中文属性面板、`金辉牧团声望 中立`）验证，无方框乱码；`WM_CLOSE` 正常退出码 `0`；卸载全部补丁后通过原包归档一致性校验。
 - **尚未覆盖**：完整通关游玩、全量 NPC 对话实机逐句复核、实地打开世界内的形态神龛（`WB_FormScreen` 背景介绍面板）实机截图核验，以及已有旧存档的缓存对比实机复测（见下文）。
 
 ## 为什么少数任务说明或提示仍可能显示英文？
@@ -98,7 +107,7 @@ pakchunk996-IndependentForms_P.ucas
 - [translations/localization.jsonl](translations/localization.jsonl)：15,720 条语言资源的原文、译文、键、哈希与翻译方式。
 - [translations/quests.jsonl](translations/quests.jsonl)：822 条任务相关独立译文。
 - [translations/forms.json](translations/forms.json)：125 条 `DT_FormUnlocks` + `DT_DongUnlocks` 纯展示 `StrProperty` 映射与译文。
-- [translations/reviewed.json](translations/reviewed.json)：12,877 条合并后的英文→中文对照词典。
+- [translations/reviewed.json](translations/reviewed.json)：12,394 条合并后的英文→中文对照词典。
 - [manifest.json](manifest.json)：本版覆盖统计、引擎限制与校验结果。
 
 欢迎通过 Issue 或 Pull Request 提交英文原文、建议译文和出现位置。修改译文文件不会直接改变已打包的二进制补丁，需要重新构建。

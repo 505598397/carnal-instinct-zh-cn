@@ -1,23 +1,40 @@
 {
   "name": "Carnal Instinct Independent zh-CN",
-  "version": "0.3.0-qwen4",
-  "releaseDate": "2026-12-26",
+  "version": "0.3.1-qwen4",
+  "releaseDate": "2026-12-28",
   "testedGameBuild": "Steam Build v0.7.95.16435",
   "defaultGameIniProjectVersion": "0.5.01",
   "engine": "Unreal Engine 5.5.4 (CL-40574608)",
   "language": "zh-CN",
   "localizationEntries": 15720,
-  "entriesContainingChinese": 15391,
+  "entriesContainingChinese": 14722,
   "netNewLocalizationEntries": 91,
   "netNewBreakdown": {
     "dss2_player_ui": 76,
     "dynamic_sex_prompt": 8,
     "world_interact_prompt": 7
   },
+  "protectedLogicKeys": {
+    "total": 695,
+    "protectedEnumAssets": 134,
+    "localizedUserDefinedEnums": 138,
+    "protectedEnumUniqueKeys": 676,
+    "explicitNonEnumKeys": 19,
+    "revertedFromChinese": 669,
+    "alreadyEnglish": 26,
+    "allowlistUiEnums": [
+      "DynamicCombatSystem/Enumerations/E_StatType.uasset",
+      "RPG_InventorySystem/ItemsData/Enums/E_BuffEffectCategory.uasset",
+      "RPG_InventorySystem/ItemsData/Enums/E_ItemRarity.uasset",
+      "RPG_InventorySystem/ItemsData/Enums/E_ItemType.uasset"
+    ],
+    "allowlistUniqueKeys": 68
+  },
   "translationMethods": {
-    "qwen4-low-polish": 14998,
-    "qwen4-low-translate": 422,
-    "passthrough": 300
+    "qwen4-low-polish": 14434,
+    "qwen4-low-translate": 316,
+    "passthrough_logic_guard": 695,
+    "passthrough": 275
   },
   "questsJsonlEntries": 822,
   "questsJsonlMethods": {
@@ -26,7 +43,7 @@
     "passthrough": 2,
     "reviewed-sol61": 1
   },
-  "reviewedJsonKeys": 12877,
+  "reviewedJsonKeys": 12394,
   "glossaryTerms": 3387,
   "quests": [
     {
@@ -102,13 +119,14 @@
     "draft": "Argos Translate en_zh 1.9 + GPT-6.1-sol subagent (v0.2.0-reviewed baseline)",
     "holisticPolishAndNew": "qwen4-35b-a3b-ud-q8_k_xl (local OpenAI-compatible, reasoning_effort=low, single-concurrency)"
   },
-  "status": "Holistic Qwen4 polish of all 15,720 LocRes entries and 930 quest table display slots; 0 quarantined, 0 validation errors",
+  "status": "Hotfix v0.3.1-qwen4: reverted 695 internal UserDefinedEnum and Blueprint logic keys to verbatim English (fixes dead left-click attack caused by E_MontageAction, plus graphics commands, radial menu, DSS2, save slot names, and FormScreen lookups); 0 quarantined, 0 validation errors",
   "validation": {
     "validatorExitCode": 0,
     "errors": 0,
-    "warnings": 45,
+    "warnings": 43,
     "quarantined": 0,
     "refusals": 0,
+    "protectedLogicKeyTranslated": 0,
     "reviewedNewlinesAndFormatsValid": true,
     "placeholderMismatches": 0,
     "tagMismatches": 0,
@@ -131,7 +149,7 @@
     "crashRootCauseConfirmed": false
   },
   "releaseGameplayTested": true,
-  "releaseGameplayScope": "Live verified (-d3d11, fresh save): all 7 patch files (996/997/998) mount cleanly with zero crashes and exit code 0; splash/shader preload, main menu, settings, save-slot picker, new-game setup, world loading, HUD compass, pause menu, inventory, world map, character sheet ('无形者', '金辉牧团声望: 中立', stats), and initial quest tracker ('假面' / '寻找幸存者' / sub-objectives) rendered in Chinese with zero tofu boxes. CARNAL ('5829FD1F') updated to '欲望' in pakchunk998. Observed remaining keyless FText labels on character sheet: 'Points Available:', 'Arcana', 'Presence' (tracked under Gap C).",
+  "releaseGameplayScope": "Live verified v0.3.1-qwen4 (-d3d11, fresh save, full patch stack): splash/shader preload ('预载着色器'), main menu, save-slot picker, new-game setup (skip prologue), world loading, HUD compass, initial quest tracker ('假面' / '寻找幸存者' / sub-objectives), COMBAT sequence (left-click DrawWeapon + repeated left-click slashes #2/#3/#4 with stamina drop and forward lunge + right-click Block guard stance + immediate post-block left-click slash #5 + Space Roll with stamina drop), Radial Menu ('Tab', 8 logic-protected English item names + crisp Chinese center description), Inventory, Pause Menu, and Character Sheet ('无形者', '欲望 1', '可用点数：3', '奥术', '存在感', E_StatType Chinese stats, '金辉牧团声望 中立') with zero tofu boxes, clean exit code 0, clean uninstall, and archive integrity audit PASS.",
   "formShrineSidePanelLiveTested": false,
   "repeatedNormalRestartTested": true,
   "completePlaythroughTested": false,
