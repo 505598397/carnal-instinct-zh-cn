@@ -1,26 +1,105 @@
 {
   "name": "Carnal Instinct Independent zh-CN",
-  "version": "0.2.0-reviewed",
-  "releaseDate": "2026-11-25",
+  "version": "0.3.4-qwen4",
+  "releaseDate": "2026-12-29",
   "testedGameBuild": "Steam Build v0.7.95.16435",
-  "engine": "Unreal Engine 5.5.4",
+  "defaultGameIniProjectVersion": "0.5.01",
+  "engine": "Unreal Engine 5.5.4 (CL-40574608)",
   "language": "zh-CN",
-  "localizationEntries": 15629,
-  "entriesContainingChinese": 15029,
-  "supplementalResourceRecords": 523,
-  "netNewLocalizationEntries": 517,
-  "reviewedBySol61SourceStrings": 2967,
-  "translationMethods": {
-    "machine": 10660,
-    "reviewed-sol61": 3568,
-    "reviewed": 1401
+  "localizationEntries": 15720,
+  "entriesContainingChinese": 14717,
+  "netNewLocalizationEntries": 91,
+  "netNewBreakdown": {
+    "dss2_player_ui": 76,
+    "dynamic_sex_prompt": 8,
+    "world_interact_prompt": 7
   },
+  "protectedLogicKeys": {
+    "total": 704,
+    "protectedEnumAssets": 134,
+    "localizedUserDefinedEnums": 138,
+    "protectedEnumUniqueKeys": 676,
+    "explicitNonEnumKeys": 28,
+    "substringGuardKeys": 7,
+    "revertedFromChinese": 674,
+    "alreadyEnglish": 30,
+    "allowlistUiEnums": [
+      "DynamicCombatSystem/Enumerations/E_StatType.uasset",
+      "RPG_InventorySystem/ItemsData/Enums/E_BuffEffectCategory.uasset",
+      "RPG_InventorySystem/ItemsData/Enums/E_ItemRarity.uasset",
+      "RPG_InventorySystem/ItemsData/Enums/E_ItemType.uasset"
+    ],
+    "allowlistUniqueKeys": 68,
+    "substringGuards": [
+      {
+        "key": "CED3C6504D9DFC2410A2CB874560B0CB",
+        "requiredSubstring": "UNLOCK",
+        "target": "解锁形态 (UNLOCK)",
+        "asset": "RPG_InventorySystem/UI/Forms/WB_FormScreen.uasset"
+      },
+      {
+        "key": "EA902E5E45B5DCA8A3AC53AB546EF9D7",
+        "requiredSubstring": "UNLOCK",
+        "target": "解锁形态 (UNLOCK)",
+        "asset": "RPG_InventorySystem/UI/Forms/WB_FormScreen.uasset"
+      },
+      {
+        "key": "5313C83347B4DAAF04E66FA8204FC4E6",
+        "requiredSubstring": "TRANSFORM",
+        "target": "变形与自定义 (TRANSFORM)",
+        "asset": "RPG_InventorySystem/UI/Forms/WB_FormScreen.uasset"
+      },
+      {
+        "key": "314F87D945FE02787FB64D93CC9D159E",
+        "requiredSubstring": "DLAA",
+        "target": "原生抗锯齿（DLAA）",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
+      },
+      {
+        "key": "3AD38E6640FDAD67262FE1A9C334E687",
+        "requiredSubstring": "NVIDIA DLSS",
+        "target": "NVIDIA DLSS 帧生成",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
+      },
+      {
+        "key": "6C4777B0461C591B643F62B7E0082BB9",
+        "requiredSubstring": "AMD FSR",
+        "target": "AMD FSR 帧生成",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
+      },
+      {
+        "key": "0AA585884F2B044286D82EAFB9133AE9",
+        "requiredSubstring": "Intel XeFG",
+        "target": "Intel XeFG 帧生成",
+        "asset": "Carnal_Instinct_UE5/Content/NiceSettingsMenu/UI/General/MASTER/WB_Master_OptionSwitcher.uasset"
+      }
+    ]
+  },
+  "translationMethods": {
+    "qwen4-low-polish": 14430,
+    "qwen4-low-polish-logic-safe": 3,
+    "qwen4-low-translate": 311,
+    "passthrough_logic_guard": 704,
+    "passthrough": 272
+  },
+  "questsJsonlEntries": 822,
+  "questsJsonlMethods": {
+    "qwen4-low-polish": 809,
+    "qwen4-low-translate": 10,
+    "passthrough": 2,
+    "reviewed-sol61": 1
+  },
+  "reviewedJsonKeys": 12385,
+  "glossaryTerms": 3387,
   "quests": [
     {
       "table": "quest_list",
       "rows": 68,
       "displayFields": 100,
       "changed": 100,
+      "embeddedFTextGuids": 54,
+      "embeddedFTextMissing": 0,
+      "nonDisplayBytesIdentical": true,
       "internalReferencesPreserved": true
     },
     {
@@ -28,32 +107,101 @@
       "rows": 333,
       "displayFields": 654,
       "changed": 654,
+      "embeddedFTextGuids": 0,
+      "embeddedFTextMissing": 0,
+      "nonDisplayBytesIdentical": true,
       "internalReferencesPreserved": true
     },
     {
       "table": "quest_sub_objectives",
       "rows": 123,
-      "displayFields": 177,
+      "displayFields": 176,
       "changed": 176,
+      "embeddedFTextGuids": 0,
+      "embeddedFTextMissing": 0,
+      "nonDisplayBytesIdentical": true,
       "internalReferencesPreserved": true
     }
   ],
-  "translationModels": {
-    "draft": "Argos Translate en_zh 1.9 / CTranslate2 int8",
-    "revision": "GPT-6.1-sol subagent"
+  "formsAndDongs": {
+    "patchContainer": "pakchunk996-IndependentForms_P",
+    "sourceChunk": "pakchunk1014-Windows.utoc",
+    "serialization": "UNVERSIONED_PROPERTIES (StrProperty, UTF-16LE negative char count)",
+    "totalSafeFields": 125,
+    "uniqueSources": 79,
+    "tables": [
+      {
+        "table": "DT_FormUnlocks",
+        "rows": 53,
+        "formNameFields": 53,
+        "sidePanelDescriptionFields": 48,
+        "changed": 101,
+        "nonDisplayBytesIdentical": true,
+        "headerMapsIdentical": true,
+        "retocToLegacyPass": true
+      },
+      {
+        "table": "DT_DongUnlocks",
+        "rows": 12,
+        "formNameFields": 11,
+        "skinNameFields": 13,
+        "changed": 24,
+        "nonDisplayBytesIdentical": true,
+        "headerMapsIdentical": true,
+        "retocToLegacyPass": true
+      }
+    ],
+    "excludedGapBNamePropertyTables": 10,
+    "gapCKeylessWidgetFTextOccurrences": 149,
+    "gapDMissingNonHexFTextKeys": 0
   },
-  "revisedDialogueGroups": [
-    "Farak",
-    "Void Spirit",
-    "Reseph",
-    "Shaken Villager",
-    "Amara"
-  ],
-  "status": "Partial revision of a machine translation draft; most other long dialogues remain unreviewed",
+  "knownEngineLimitations": {
+    "savegameCaching": true,
+    "savegameCachingStruct": "s_quest_savegame (quest_data_11, description_list_15, objective_list_17, objective_data_20)",
+    "duplicateFTextKeyCollisions": 6,
+    "unpatchedBlueprintLiterals": 15
+  },
+  "translationModels": {
+    "draft": "Argos Translate en_zh 1.9 + GPT-6.1-sol subagent (v0.2.0-reviewed baseline)",
+    "holisticPolishAndNew": "qwen4-35b-a3b-ud-q8_k_xl (local OpenAI-compatible, reasoning_effort=low, single-concurrency)"
+  },
+  "fontFallbacks": {
+    "patchContainer": "pakchunk994-IndependentFonts_P",
+    "containerId": "0xebc516ebeaf724f9",
+    "fallbackFontFace": "/Game/HQUI/ProHUDV2/DemoContent/Fonts/BarlowCondensed/NotoSansSC-Medium",
+    "embedsFontBinaries": false,
+    "corpusUniqueNonAsciiChars": 3057,
+    "missingCharsInFallback": 0,
+    "patchedFonts": [
+      "/Game/BlueprintSystems/Books/Fonts/EagleLake-Regular_Font",
+      "/Game/BlueprintSystems/Books/Fonts/Sabuthian_Font",
+      "/Game/HQUI/ProHUDV2/Fonts/F_Roboto",
+      "/Game/HQUI/ProHUDV2/Fonts/F_RobotoCondensed",
+      "/Game/MSL_Toolkit/localization_system/data/fonts/roboto/Roboto"
+    ]
+  },
+  "status": "Hotfix v0.3.4-qwen4: adds built-in NotoSansSC-Medium as FCompositeFont.FallbackTypeface to all 5 UFont assets lacking CJK fallback (pakchunk994-IndependentFonts_P, fixing blank 3D books/notes such as EagleLake-Regular_Font/Sabuthian_Font, 0 external font binaries); retains v0.3.3-qwen4 NiceSettingsMenu Reflex/Boost/XeLL/AntiLag guard fixes and pakchunk996 ContainerId alignment; 0 quarantined, 0 validation errors",
   "validation": {
+    "validatorExitCode": 0,
+    "errors": 0,
+    "warnings": 43,
+    "quarantined": 0,
+    "refusals": 0,
+    "protectedLogicKeyTranslated": 0,
     "reviewedNewlinesAndFormatsValid": true,
+    "placeholderMismatches": 0,
+    "tagMismatches": 0,
+    "newlineMismatches": 0,
+    "whitespaceMismatches": 0,
+    "hashMismatches": 0,
+    "botnBleed": 0,
     "optimizedResourceRoundtrip": true,
-    "referenceCountsValid": true
+    "referenceCountsValid": true,
+    "importExportMapsIdentical": true,
+    "nonDisplayBytesIdentical": true,
+    "allCityHash64Valid": true,
+    "retocVerifyPass": true,
+    "retocToLegacyPass": true
   },
   "bossCutsceneRetest": {
     "patchVersion": "0.1.0-draft",
@@ -62,8 +210,12 @@
     "crashRootCauseConfirmed": false
   },
   "releaseGameplayTested": false,
+  "releaseGameplayScope": "Inherited v0.3.1-qwen4 live verification (-d3d11, fresh save, full patch stack): splash/shader preload, main menu, save-slot picker, new-game setup, world loading, HUD compass, initial quest tracker, full combat loop (DrawWeapon + LMB slashes + RMB block + post-block LMB + Space roll), Radial Menu, Inventory, Pause Menu, and Character Sheet. v0.3.2-qwen4 modifies only 3 WB_FormScreen button labels (preserving UNLOCK/TRANSFORM substrings required by Kismet Contains checks) and 1 editor placeholder key ([Additonal Options to Add]); round-trip LocRes verified, Form Shrine in-world button click retest pending.",
+  "formShrineSidePanelLiveTested": false,
+  "repeatedNormalRestartTested": true,
   "completePlaythroughTested": false,
-  "repeatedNormalRestartTested": false,
+  "npcDialogueLiveTested": false,
+  "oldSaveCacheLiveTested": false,
   "containsUserSaves": false,
   "modifiesUserSaves": false,
   "containsDecryptionKey": false,
