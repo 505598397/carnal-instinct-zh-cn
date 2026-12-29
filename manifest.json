@@ -1,7 +1,7 @@
 {
   "name": "Carnal Instinct Independent zh-CN",
-  "version": "0.3.3-qwen4",
-  "releaseDate": "2026-12-28",
+  "version": "0.3.4-qwen4",
+  "releaseDate": "2026-12-29",
   "testedGameBuild": "Steam Build v0.7.95.16435",
   "defaultGameIniProjectVersion": "0.5.01",
   "engine": "Unreal Engine 5.5.4 (CL-40574608)",
@@ -165,7 +165,22 @@
     "draft": "Argos Translate en_zh 1.9 + GPT-6.1-sol subagent (v0.2.0-reviewed baseline)",
     "holisticPolishAndNew": "qwen4-35b-a3b-ud-q8_k_xl (local OpenAI-compatible, reasoning_effort=low, single-concurrency)"
   },
-  "status": "Hotfix v0.3.3-qwen4: restores NiceSettingsMenu Reflex/Boost/XeLL/AntiLag English keywords required by WB_Master_SettingsMenu Contains() checks (704 exact protected keys + 7 substring guards), aligns pakchunk996 FIoContainerHeader.ContainerId to TocHeader.ContainerId (0x99bde291e3f700b9); 0 quarantined, 0 validation errors",
+  "fontFallbacks": {
+    "patchContainer": "pakchunk994-IndependentFonts_P",
+    "containerId": "0xebc516ebeaf724f9",
+    "fallbackFontFace": "/Game/HQUI/ProHUDV2/DemoContent/Fonts/BarlowCondensed/NotoSansSC-Medium",
+    "embedsFontBinaries": false,
+    "corpusUniqueNonAsciiChars": 3057,
+    "missingCharsInFallback": 0,
+    "patchedFonts": [
+      "/Game/BlueprintSystems/Books/Fonts/EagleLake-Regular_Font",
+      "/Game/BlueprintSystems/Books/Fonts/Sabuthian_Font",
+      "/Game/HQUI/ProHUDV2/Fonts/F_Roboto",
+      "/Game/HQUI/ProHUDV2/Fonts/F_RobotoCondensed",
+      "/Game/MSL_Toolkit/localization_system/data/fonts/roboto/Roboto"
+    ]
+  },
+  "status": "Hotfix v0.3.4-qwen4: adds built-in NotoSansSC-Medium as FCompositeFont.FallbackTypeface to all 5 UFont assets lacking CJK fallback (pakchunk994-IndependentFonts_P, fixing blank 3D books/notes such as EagleLake-Regular_Font/Sabuthian_Font, 0 external font binaries); retains v0.3.3-qwen4 NiceSettingsMenu Reflex/Boost/XeLL/AntiLag guard fixes and pakchunk996 ContainerId alignment; 0 quarantined, 0 validation errors",
   "validation": {
     "validatorExitCode": 0,
     "errors": 0,

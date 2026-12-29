@@ -1,6 +1,6 @@
 # Carnal Instinct 简体中文汉化
 
-非官方独立汉化 **v0.3.3-qwen4（2026-12-28，修复 NiceSettings 延迟/帧生成关键词判定与 `pakchunk996` `ContainerId` 对齐热修版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
+非官方独立汉化 **v0.3.4-qwen4（2026-12-29，修复 3D 书籍/字条等 5 个缺失中文回退字体的 `UFont` 空白显示热修版）**，面向 **Carnal Instinct Steam Build v0.7.95.16435 / UE 5.5.4 (CL-40574608)**（`DefaultGame.ini` `ProjectVersion=0.5.01`）。
 
 本版在 `v0.2.0-reviewed` 基线上，使用本地 **Qwen4 (`qwen4-35b-a3b-ud-q8_k_xl`, `reasoning_effort=low`)** 完成了：
 1. **全部 15,720 条语言资源**（含 15,629 条基线 + **91 条新增玩家可见 `FText`**）的整体润色与新译，彻底替换原有 10,660 条 Argos 机翻。
@@ -9,7 +9,7 @@
 
 ## 下载与安装
 
-下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.3-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
+下载独立发布包 `CarnalInstinct_Independent_zhCN_v0.3.4-qwen4.zip`（或直接从仓库 [patch](patch/) 目录获取）。
 
 ### 方式一：一键安装（推荐）
 
@@ -17,7 +17,7 @@
 2. 将压缩包**完整解压**到普通文件夹（不要在压缩软件内直接双击运行）。
 3. 双击根目录下的 `一键安装汉化.bat`：
    - 脚本会自动检测 `CarnalInstinct` 游戏目录（未找到时弹窗选择包含 `Carnal_Instinct_UE5` 的根目录）。
-   - 自动读取并校验 [SHA256SUMS](SHA256SUMS) 与游戏主程序 SHA-256，复制全部 7 个补丁文件后逐文件复核并写入回执 `.ci-zh-installed.json`。
+   - 自动读取并校验 [SHA256SUMS](SHA256SUMS) 与游戏主程序 SHA-256，复制全部 10 个补丁文件后逐文件复核并写入回执 `.ci-zh-installed.json`。
    - 可选静默命令行参数：
      ```powershell
      powershell -NoProfile -ExecutionPolicy Bypass -File _installer\install.ps1 -GameDir "<游戏根目录>" -NonInteractive
@@ -28,7 +28,7 @@
 1. 退出游戏，并备份自己的存档。
 2. 如果安装过其他汉化，将其补丁文件移出游戏的 `Paks` 文件夹，避免覆盖冲突。保留游戏本体文件。
 3. 将压缩包内 `patch` 文件夹中的 `Carnal_Instinct_UE5` 复制到游戏根目录。
-4. 确认以下**七个文件**位于 `Carnal_Instinct_UE5/Content/Paks/`，然后启动游戏。
+4. 确认以下**十个文件**位于 `Carnal_Instinct_UE5/Content/Paks/`，然后启动游戏。
 
 ```text
 pakchunk998-IndependentText_P.pak
@@ -38,9 +38,22 @@ pakchunk997-IndependentQuests_P.ucas
 pakchunk996-IndependentForms_P.pak
 pakchunk996-IndependentForms_P.utoc
 pakchunk996-IndependentForms_P.ucas
+pakchunk994-IndependentFonts_P.pak
+pakchunk994-IndependentFonts_P.utoc
+pakchunk994-IndependentFonts_P.ucas
 ```
 
 补丁同时提供 `en` 和 `zh-Hans-CN` 两份完全一致的 `Game.locres`（v3），一般无需额外切换游戏语言。文件校验值见 [SHA256SUMS](SHA256SUMS)。本包不附带字体，依赖游戏环境自带的中文字体回退。
+
+## v0.3.4-qwen4 热修说明
+
+- **修复 3D 书籍 / 字条翻开后整页不显示中文（空白页）Bug（如 `马厩主管的字条`、`苍白高墙之下` 及全部 26 本可读文本）**：
+  - 根因：全量扫描游戏内全部 12 个 `UFont` 资产发现，**恰有 5 个 `UFont` 缺少 `FCompositeFont.FallbackTypeface`**（无中文回退字体）：
+    - `BlueprintSystems/Books/Fonts/EagleLake-Regular_Font`（仅 367 个拉丁字形，且其 TTF `.notdef` 字形轮廓为 0 字节，导致缺失的中文字符被直接绘制成纯空白而非方框）
+    - `BlueprintSystems/Books/Fonts/Sabuthian_Font`（仅 144 个字形，用于 `BP_Book_BeneathThePaleWall`）
+    - `HQUI/ProHUDV2/Fonts/F_Roboto` 与 `HQUI/ProHUDV2/Fonts/F_RobotoCondensed`（`WB_ProHUDV2` 通知控件引用）
+    - `MSL_Toolkit/localization_system/data/fonts/roboto/Roboto`
+  - 修复：新增独立 Zen 字体回退补丁 **`pakchunk994-IndependentFonts_P.{pak,utoc,ucas}`**（`ContainerId=0xebc516ebeaf724f9`），为上述 5 个 `UFont` 写入游戏本体已自带的 `/Game/HQUI/ProHUDV2/DemoContent/Fonts/BarlowCondensed/NotoSansSC-Medium`（30,892 个字形，覆盖本项目全部 3,057 个唯一非 ASCII 字符、缺字 0）作为 `FallbackTypeface`，**零嵌入任何外部字体二进制文件**。5/5 均通过 `retoc verify` 与 `retoc to-legacy --version UE5_5` 回读校验（每项精确 `+30 B` `.uexp`、`+174 B` `CookedHeaderSize`）。
 
 ## v0.3.3-qwen4 紧急热修说明
 
@@ -104,6 +117,7 @@ pakchunk996-IndependentForms_P.ucas
 | 形态表 `DT_DongUnlocks`（12 行，绕过 `Game.locres`） | 24/24 `StrProperty`（11 名称 + 13 皮肤名） |
 | `translations/quests.jsonl` / `forms.json` | 822 / 125 |
 | `translations/reviewed.json` | 12,385 |
+| 字体回退补丁 `pakchunk994-IndependentFonts_P`（零嵌入字体） | 5/5 缺失 CJK 回退的 `UFont` 指向内置 `NotoSansSC-Medium`（3,057 字 0 缺字） |
 | 校验脚本错误 / 隔离 / 拒答 | 0 / 0 / 0 |
 
 ### 实机验证范围（诚实说明）
@@ -133,7 +147,7 @@ pakchunk996-IndependentForms_P.ucas
 ## 卸载
 
 - **方式一：一键卸载（推荐）**：退出游戏后，双击根目录下的 `一键卸载汉化.bat`（或静默执行 `powershell -NoProfile -ExecutionPolicy Bypass -File _installer\uninstall.ps1 -GameDir "<游戏根目录>" -NonInteractive`）。仅移除 `pakchunk*-Independent*_P.{pak,utoc,ucas}` 与 `.ci-zh-installed.json`，绝不触碰原始游戏文件或存档。
-- **方式二：手动卸载**：退出游戏，将安装时添加的七个 `Independent` 文件（`pakchunk996*`、`pakchunk997*`、`pakchunk998*`）移出 `Paks` 文件夹即可。不要移除原始 `pakchunk0`、`global` 等游戏文件。若此前通过其他方式修改过存档中的任务文字，卸载资源补丁不会还原这些存档文字。
+- **方式二：手动卸载**：退出游戏，将安装时添加的十个 `Independent` 文件（`pakchunk994*`、`pakchunk996*`、`pakchunk997*`、`pakchunk998*`）移出 `Paks` 文件夹即可。不要移除原始 `pakchunk0`、`global` 等游戏文件。若此前通过其他方式修改过存档中的任务文字，卸载资源补丁不会还原这些存档文字。
 
 ## 校对与贡献
 

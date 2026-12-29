@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal
-title Carnal Instinct 简体中文汉化一键安装 (v0.3.3-qwen4)
+title Carnal Instinct 简体中文汉化一键安装 (v0.3.4-qwen4)
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0_installer\install.ps1" %*
 set "EXIT_CODE=%ERRORLEVEL%"
 echo.
